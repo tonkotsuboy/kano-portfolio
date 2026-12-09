@@ -6,7 +6,7 @@ published: true
 tags: []
 categories: []
 medium: "登壇"
-thumbnail: "/images/og/offers_claude_code_tools_2026.png"
+thumbnail: "/images/og/offers-claude-code-20261126.png"
 linkUrl: "https://offers-jp.connpass.com/event/409773/"
 targetUrl: "https://offers-jp.connpass.com/event/409773/"
 hasDetail: false
