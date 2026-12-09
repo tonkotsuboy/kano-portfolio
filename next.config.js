@@ -3,6 +3,9 @@ const nextConfig = {
   reactStrictMode: true,
   turbopack: {},
   staticPageGenerationTimeout: 240,
+  experimental: {
+    agentUpgrade: "security",
+  },
   async headers() {
     return [
       {
