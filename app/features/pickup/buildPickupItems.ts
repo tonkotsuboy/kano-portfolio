@@ -12,7 +12,7 @@ import type { Temporal } from "temporal-polyfill-lite";
  * 登壇予定（Upcoming）と違い日付フィルタを通さないため、時間が経っても消えない。
  * 表示は日付の新しい順に並べ替えるので、この配列の並びは表示順に影響しない。
  */
-const PINNED_POST_SLUGS = ["miidas-claude-code-study-session"];
+const PINNED_POST_SLUGS = ["miidas-claude-code-study-session", "slide_claude_code_tools_2026"];
 
 /**
  * ピン留めの中でも常設の代表作として、日付順に関係なく末尾へ置く slug。
