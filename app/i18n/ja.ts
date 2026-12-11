@@ -1,4 +1,27 @@
 export const ja = {
+  about: {
+    bio: [
+      "Ubie株式会社のStaff Product Engineer。福岡県出身、現在は東京都日本橋を拠点に活動している。",
+      "九州大学芸術工学部音響設計学科を卒業後、ウェブ制作会社にてテックリードを務め、前職マネーフォワードでは開発部の副部長兼フロントエンドチームリーダーを担う。現在はUbie株式会社にて、フロントエンド開発、バックエンド開発、モバイルアプリ開発ド問わずフルスタックにプロダクト開発をしている。",
+      "とくにTypeScript・CSSを軸としたWebプラットフォーム技術を好み、暇さえあればコードを書いている。近年はAIエージェントを中心とした開発をしており、2025年5月にはClaude Codeにタスクを丸投げするおじさんへと転生。",
+      "著書に『TypeScriptコードレシピ集』『JavaScript & TypeScript実力強化書』『JavaScriptコードレシピ集』（いずれも技術評論社）。これまでの登壇は50回を超え、CSS Niteベストセッションを受賞。単独でのイベントでは最大1,200名を集客。TechFeed Proプロダクトアドバイザー・公認エキスパートも務める。",
+    ],
+    bioHeading: "鹿野 壮（かのたけし）とは",
+    description:
+      "鹿野壮（Takeshi Kano）のプロフィール。TypeScript・CSSを軸にプロダクト開発と執筆・登壇を行うStaff Product Engineer。著書・登壇・インタビュー情報を掲載。",
+    interviewsHeading: "インタビュー",
+    name: "鹿野 壮（たけし）",
+    photoAlts: {
+      cssniteOsaka: "CSS Nite in Osaka vol.59 集合写真",
+      fullThrottle: "Full Throttle but Safe イベントでの鹿野 壮",
+      lectureHall: "大規模勉強会で登壇中の様子",
+      profile: "鹿野 壮の顔写真",
+      speaking: "登壇中の鹿野 壮",
+      streaming: "朝までマークアップに出演中の鹿野 壮",
+    },
+    publicationsHeading: "著書",
+    title: "自己紹介",
+  },
   articleGrid: {
     all: "すべて",
     clearSearch: "検索をクリア",
