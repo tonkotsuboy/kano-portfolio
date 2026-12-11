@@ -1,0 +1,43 @@
+/* ThemeToggle と同じ chrome pill。高さと影を揃え、active 状態は持たない */
+.switch {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  padding: 0 var(--space-sm);
+  border: 1px solid var(--nav-pill-border);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(16px) saturate(180%);
+  background: var(--nav-pill-bg);
+  box-shadow: var(--shadow-rest);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  gap: var(--space-2xs);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-liquid), background 0.2s var(--ease-liquid);
+  white-space: nowrap;
+}
+
+.switch:hover {
+  background: var(--active-pill-bg);
+  color: var(--text-primary);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+/* iPhone 幅ではヘッダーに収まらないので、ThemeToggle と同じ丸いアイコンボタンにする。
+   リンク名は aria-label が持つ */
+@media (width <= 480px) {
+  .switch {
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .label {
+    display: none;
+  }
+}

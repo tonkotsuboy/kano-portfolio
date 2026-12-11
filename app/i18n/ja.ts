@@ -75,6 +75,10 @@ export const ja = {
       title: "登壇予定",
     },
   },
+  languageSwitch: {
+    name: "日本語",
+    short: "日本語",
+  },
   pickup: {
     cta: {
       apply: "参加申し込み",

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { localizedPath } from "./languages";
+import { localizedPath, otherLang } from "./languages";
 
 describe("localizedPath", () => {
   test("日本語のページはルート直下のパスのまま", () => {
@@ -13,5 +13,12 @@ describe("localizedPath", () => {
     expect(localizedPath("en", "/")).toBe("/en");
     expect(localizedPath("en", "/about")).toBe("/en/about");
     expect(localizedPath("en", "/contact")).toBe("/en/contact");
+  });
+});
+
+describe("otherLang", () => {
+  test("日本語と英語を入れ替える", () => {
+    expect(otherLang("ja")).toBe("en");
+    expect(otherLang("en")).toBe("ja");
   });
 });

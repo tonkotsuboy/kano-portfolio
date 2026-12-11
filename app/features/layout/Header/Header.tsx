@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getDictionary } from "../../../i18n/dictionaries";
 import { localizedPath } from "../../../i18n/languages";
 import { ThemeToggle } from "../../theme/ThemeToggle/ThemeToggle";
+import { LanguageSwitch } from "../LanguageSwitch/LanguageSwitch";
 
 import styles from "./Header.module.css";
 import { NavLink } from "./NavLink";
@@ -63,6 +64,7 @@ export const Header: FC<HeaderProps> = ({ currentPath, lang }) => {
 
         {/* Actions */}
         <div className={styles.actions}>
+          <LanguageSwitch currentPath={currentPath} lang={lang} />
           <ThemeToggle labels={dictionary.themeToggle} />
         </div>
       </div>

@@ -17,3 +17,6 @@ export const localizedPath = (lang: Lang, path: PagePath): string => {
   const { pathPrefix } = languages[lang];
   return path === "/" && pathPrefix !== "" ? pathPrefix : `${pathPrefix}${path}`;
 };
+
+/** 言語の切り替え先。いまは日本語と英語の 2 つなので、もう一方を返す */
+export const otherLang = (lang: Lang): Lang => (lang === "ja" ? "en" : "ja");

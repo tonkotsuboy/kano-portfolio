@@ -75,6 +75,10 @@ export const en = {
       title: "Upcoming talks",
     },
   },
+  languageSwitch: {
+    name: "English",
+    short: "EN",
+  },
   pickup: {
     cta: {
       apply: "Register",

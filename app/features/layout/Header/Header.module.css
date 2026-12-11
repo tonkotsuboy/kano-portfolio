@@ -144,6 +144,15 @@
    Apple HIG strict is 44pt; we relax to 36px for a tighter pill (matches Safari's
    URL bar / Apple.com mobile nav) and stay safely above WCAG 2.5.8 AA (24×24). */
 @media (width <= 480px) {
+  .headerInner {
+    gap: var(--space-xs);
+    padding-inline: var(--space-sm);
+  }
+
+  .actions {
+    gap: var(--space-xs);
+  }
+
   .nav {
     padding: 3px;
   }
