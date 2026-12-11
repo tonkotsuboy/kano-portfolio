@@ -90,7 +90,7 @@ nav.scroll a{flex:none;font-size:14px;font-weight:600;text-decoration:none;color
 <div class="wrap first">
 <div>
 <h1>kano.codes を英語で読めるようにする</h1>
-<p class="lead">海外の人が、登壇・記事・連絡先を英語で読めるようにします。日本語の URL はそのまま、英語は <code>/en</code> の下に置きます。作業は gh stack で 8 段に分け、1 段 1 PR で出します。</p>
+<p class="lead">海外の人が登壇・記事・連絡先を英語で読めるようにします。日本語の URL はそのままにして、英語は <code>/en</code> の下に置きます。作業は gh stack で 8 段に分け、1 段 1 PR で出します。</p>
 <div class="figs">
 <div class="fig1"><b id="f-done">1 / 8</b><span>出した PR</span></div>
 <div class="fig1"><b id="f-now">1 段目</b><span>push 済みの最上段</span></div>
@@ -116,21 +116,21 @@ nav.scroll a{flex:none;font-size:14px;font-weight:600;text-decoration:none;color
 
 <section class="card sec" id="design">
 <h2>ルーティングは route group で分け、proxy を足さない</h2>
-<p>日本語をルートに残したまま英語を <code>/en</code> に置くと、<code>&lt;html lang&gt;</code> を言語ごとに変える必要があります。Next.js 16.5 の公式ガイドが示す案と、手元で静的に済む案を比べました。</p>
+<p>日本語をルートに残したまま英語を <code>/en</code> に置くと、<code>&lt;html lang&gt;</code> を言語ごとに変える必要があります。Next.js 16.5 の公式ガイドが示す案と、全ページを静的なまま保てる案を比べました。</p>
 <div class="two">
 <div class="opt pick"><span class="tag">採用</span><h3>A. route group で root layout を 2 つにする</h3>
 <ul><li><code>app/(ja)/</code> に今のページを移し、<code>app/(en)/en/</code> を足す</li><li>どちらの layout も同じ <code>RootDocument</code> に <code>lang</code> を渡すだけ</li><li>全ページが今と同じく静的なまま。リクエストごとの処理が増えない</li><li>言語をまたぐ移動はフルロードになる（切り替え時だけなので許容）</li></ul></div>
 <div class="opt"><h3>B. <code>app/[lang]</code> と proxy の rewrite</h3>
 <ul><li>公式ガイドの形。<code>next/root-params</code> で lang をどこでも読める</li><li>ルートの日本語 URL を <code>/ja</code> へ rewrite する proxy が全リクエストで動く</li><li><code>/ja/...</code> が直に開けてしまうので、redirect の手当ても要る</li><li>静的ファイルや feed、sitemap を matcher から外す管理が続く</li></ul></div>
 </div>
-<p class="sec">どちらの案でも root layout が 1 つでなくなるため、合わない URL の 404 には <code>global-not-found.tsx</code>（<code>experimental.globalNotFound</code>）を使います。</p>
+<p class="sec">どちらの案でも root layout が 1 つでなくなるため、どのルートにも合わない URL の 404 には <code>global-not-found.tsx</code>（<code>experimental.globalNotFound</code>）を使います。</p>
 <h3 class="sec">辞書の形</h3>
 <ul>
 <li><code>Lang = "ja" | "en"</code>。日本語の辞書を正とし、英語の辞書は <code>satisfies Dictionary</code> で同じ形を強制します。訳し漏れは型エラーになります。</li>
 <li>辞書はサーバーで読むだけにし、クライアントの JS に載せません。Client Component（ArticleGrid など）には必要な文言だけを props で渡します。</li>
 <li>翻訳しないもの：リンク先の外部記事、記事の本文（<code>hasDetail</code> の body）。英語版の一覧では、元の記事が日本語であることを印で示します。</li>
 </ul>
-<h3 class="sec">段の分け方で一つだけ動かすこと</h3>
+<h3 class="sec">段の分け方で一つだけ変えたところ</h3>
 <p><code>&lt;html lang="en"&gt;</code> は 4 段目で入ります。<code>/en</code> を lang="ja" のまま出すと読み上げや検索が誤るためです。6 段目は hreflang、sitemap、metadata、OGP、構造化データの言語を受け持ちます。段の数は 8 のままです。</p>
 </section>
 
@@ -166,7 +166,7 @@ const stages=[
 {n:4,t:"英語版 /en",d:"英語の辞書を足し、/en で英語版を出す",look:"/en が増える",check:"英語版のキャプチャ、対訳表",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/484",prn:"484"},
 {n:5,t:"言語の切り替え",d:"切り替え UI と Storybook の英語版ストーリー",look:"ヘッダーに切り替え",check:"Storybook とページのキャプチャ",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/485",prn:"485"},
 {n:6,t:"SEO",d:"hreflang、sitemap、metadata、OGP を言語ごとに",look:"変わらない（head のみ）",check:"出力した HTML と sitemap を照合",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/486",prn:"486"},
-{n:7,t:"記事と登壇",d:"206 件の英語タイトル、種別名の英語化、「Japanese」の印",look:"英語の一覧が英語に",check:"キャプチャ、対訳表",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/487",prn:"487"},
+{n:7,t:"記事と登壇",d:"206 件の英語タイトル、種別名の英語化、「Japanese」の印",look:"英語版の一覧が英語に",check:"キャプチャ、対訳表",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/487",prn:"487"},
 {n:8,t:"RSS",d:"/en/feed.xml を足し、RSS の自動検出リンクを各ページに戻す",look:"変わらない",check:"/feed.xml と /en/feed.xml を検証",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/488",prn:"488"}
 ];
 const label={todo:"これから",now:"PR 準備中",done:"PR 済み"};
@@ -178,15 +178,15 @@ document.getElementById("f-done").textContent=`${done} / 8`;
 const now=[...stages].reverse().find(s=>s.st==="now");
 document.getElementById("f-now").textContent=now?`${now.n} 段目`:"完了";
 const qa=[
-{q:"pstack の poteto mode は使える？",a:"プラグインは入っていたが、poteto-mode は本人が呼んだときだけ動く設定。鹿野さんが /pstack:poteto-mode を打ち、そこから開始した。"},
-{q:"gh stack はクラウドで使える？",a:"使えない（拡張が入らず、gh も --attach 非対応の版）。PR の作成と stack のリンクは手元の PC に Remote Control で任せる。"},
+{q:"pstack の poteto mode は使える？",a:"プラグインは入っていたが、poteto-mode は本人が呼んだときだけ動く設定だった。鹿野さんが /pstack:poteto-mode を打ち、そこから開始した。"},
+{q:"gh stack はクラウドで使える？",a:"使えない。拡張が入らず、gh も --attach に対応していない版だった。PR の作成と stack のリンクは手元の PC に Remote Control で任せる。"},
 {q:".next-docs がリポジトリにない",a:"node_modules/next/dist/docs に同じ版（16.5.1）のドキュメントが入っているので、そちらを読んで書く。"},
-{q:"Remote Control に ~/git 全体を渡す必要は？",a:"ない。gh は --repo で PR を作れる。本文と画像は作業用ブランチ i18n/pr-assets に置き、手元が取ってきて yomiyasu で推敲してから gh pr create --attach する。"},
-{q:"レビュー依頼が付かない",a:"PR を作る gh が鹿野さん本人のアカウントのため、GitHub が本人へのレビュー依頼を受け付けない。assignee だけ付ける。"},
+{q:"Remote Control に ~/git 全体を渡す必要は？",a:"ない。gh は --repo で PR を作れる。本文と画像は作業用ブランチ i18n/pr-assets に置き、手元の PC が取ってきて yomiyasu で推敲してから gh pr create --attach する。"},
+{q:"レビュー依頼が付かない",a:"PR を作る gh が鹿野さん本人のアカウントでログインしているため、GitHub が本人へのレビュー依頼を受け付けない。assignee だけ付ける。"},
 {q:"<html lang> を 6 段目でなく 4 段目で入れてよい？",a:"/en を lang=ja のまま出さないため、4 段目で入れる。段の数は変えない。"},
-{q:"hreflang の x-default はどちら？",a:"日本語に向けた。記事の詳細ページは日本語だけなので hreflang を付けない。"},
+{q:"hreflang の x-default はどちら？",a:"日本語版に向けた。記事の詳細ページは日本語だけなので hreflang を付けない。"},
 {q:"記事タイトルの英語訳はどこに持つ？",a:"各記事の frontmatter に任意の titleEn として持つ。書き忘れても英語版に日本語のタイトルが出るだけでビルドは落ちない。"},
-{q:"RSS の自動検出リンクが main でも消えていた",a:"page の alternates が layout のものを丸ごと置き換えるため、404 にしか出ていなかった。8 段目で pageMetadata に入れて直した。"}
+{q:"RSS の自動検出リンクが main でも消えていた",a:"page の alternates が layout のものを丸ごと置き換えるため、404 ページにしか出ていなかった。8 段目で pageMetadata に入れて直した。"}
 ];
 document.getElementById("qalist").innerHTML=qa.map(x=>`<dt>${esc(x.q)}</dt><dd>${esc(x.a)}</dd>`).join("");
 const shots=[
