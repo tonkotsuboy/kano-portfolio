@@ -1,4 +1,8 @@
 export const ja = {
+  footer: {
+    copyright: "© 2026 Takeshi Kano. All rights reserved.",
+    socialLabel: "ソーシャルリンク",
+  },
   header: {
     avatarAlt: "Takeshi Kano",
     logoText: "鹿野 壮",

@@ -321,7 +321,7 @@ const AboutPage: NextPage = () => {
           </section>
         </div>
       </main>
-      <Footer />
+      <Footer lang="ja" />
     </div>
   );
 };

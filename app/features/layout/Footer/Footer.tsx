@@ -2,9 +2,11 @@ import { Linkedin, Rss } from "lucide-react";
 import { siGithub, siX } from "simple-icons";
 
 import { SimpleIcon } from "../../../components/ui/icons/SimpleIcon";
+import { getDictionary } from "../../../i18n/dictionaries";
 
 import styles from "./Footer.module.css";
 
+import type { Lang } from "../../../i18n/dictionaries";
 import type { FC } from "react";
 
 const socialLinks = [
@@ -48,14 +50,20 @@ const socialLinks = [
   },
 ];
 
-export const Footer: FC = () => {
+type FooterProps = {
+  lang: Lang;
+};
+
+export const Footer: FC<FooterProps> = ({ lang }) => {
+  const dictionary = getDictionary(lang);
+
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
         <div className={styles.content}>
-          <p className={styles.copyright}>© 2026 Takeshi Kano. All rights reserved.</p>
+          <p className={styles.copyright}>{dictionary.footer.copyright}</p>
 
-          <nav className={styles.socialLinks} aria-label="ソーシャルリンク">
+          <nav className={styles.socialLinks} aria-label={dictionary.footer.socialLabel}>
             {socialLinks.map((social) => (
               <a
                 key={social.label}

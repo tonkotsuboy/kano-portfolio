@@ -95,7 +95,7 @@ const ContactPage: NextPage = () => {
           </div>
         </div>
       </main>
-      <Footer />
+      <Footer lang="ja" />
     </div>
   );
 };

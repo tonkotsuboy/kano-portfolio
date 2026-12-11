@@ -163,7 +163,7 @@ const Page = async ({ params }: Params) => {
           </div>
         </article>
       </main>
-      <Footer />
+      <Footer lang="ja" />
     </>
   );
 };

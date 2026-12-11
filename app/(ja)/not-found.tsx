@@ -27,7 +27,7 @@ export default function NotFound() {
           </Link>
         </div>
       </main>
-      <Footer />
+      <Footer lang="ja" />
     </div>
   );
 }

@@ -54,7 +54,7 @@ const HomePage: FC = () => {
         />
         <ArticleGrid posts={publishedPosts} />
       </main>
-      <Footer />
+      <Footer lang="ja" />
     </div>
   );
 };
