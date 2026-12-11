@@ -1,5 +1,6 @@
 ---
 title: "GitHubのmasterブランチをWebページとして公開する手順（GitHub Pages）"
+titleEn: "Publishing your GitHub master branch as a website (GitHub Pages)"
 slug: "github_pages"
 date: "2018-10-31T00:00+09:00"
 published: true

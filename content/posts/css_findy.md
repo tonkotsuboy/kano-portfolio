@@ -1,5 +1,6 @@
 ---
 title: "鹿野さんに聞く！2023年モダンCSSの最新トレンド に登壇しました"
+titleEn: "Talk: 'Ask Kano: modern CSS trends for 2023'"
 slug: "css_findy"
 date: "2023-04-13T00:00+09:00"
 published: true

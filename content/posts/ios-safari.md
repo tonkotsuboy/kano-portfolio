@@ -1,5 +1,6 @@
 ---
 title: "iOS Safariでスクロールしただけでリサイズイベントが発生する原因と対処法"
+titleEn: "Why iOS Safari fires resize events when you just scroll, and how to handle it"
 slug: "ios-safari"
 date: "2016-03-09T00:00+09:00"
 published: true

@@ -1,5 +1,6 @@
 ---
 title: "HTMLのhead内の面倒なコードはEmmetを使って鬼速でコーディングすべき"
+titleEn: "Write the tedious code in your HTML head lightning fast with Emmet"
 slug: "emmet"
 date: "2017-01-25T00:00+09:00"
 published: true

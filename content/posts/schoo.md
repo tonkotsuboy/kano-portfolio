@@ -1,5 +1,6 @@
 ---
 title: "Schoo「Gulp入門」"
+titleEn: "Schoo: 'Introduction to Gulp'"
 slug: "schoo"
 date: "2016-10-26T00:00+09:00"
 published: true

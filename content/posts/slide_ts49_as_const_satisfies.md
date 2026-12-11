@@ -1,5 +1,6 @@
 ---
 title: "TypeScript 4.9のas const satisfiesが便利"
+titleEn: "as const satisfies in TypeScript 4.9 is handy"
 slug: "slide_ts49_as_const_satisfies"
 date: "2023-01-18T00:00+09:00"
 published: true

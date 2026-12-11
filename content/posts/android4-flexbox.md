@@ -1,5 +1,6 @@
 ---
 title: "FlexboxでAndroid 4未対応のボックス折り返し(flex-wrap)を実現する方法"
+titleEn: "Wrapping flex items (flex-wrap) on Android 4, which doesn't support it"
 slug: "android4-flexbox"
 date: "2016-09-29T00:00+09:00"
 published: true

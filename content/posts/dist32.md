@@ -1,5 +1,6 @@
 ---
 title: "DIST.32 「まだそれ手動でやってるの？　WebStormでJavaScriptとTypeScriptの作業をサボり尽くすテクニック集」"
+titleEn: "DIST.32: 'Still doing that by hand? Tricks for automating your JavaScript and TypeScript work in WebStorm'"
 slug: "dist32"
 date: "2020-07-29T00:00+09:00"
 published: true

@@ -1,5 +1,6 @@
 ---
 title: "Anchor Positioningが全対応。HTML・CSSだけのポップオーバーが完全体に"
+titleEn: "Anchor Positioning ships everywhere: HTML- and CSS-only popovers are finally complete"
 slug: "anchor-positioning-popover"
 date: "2026-01-16T00:00+09:00"
 published: true

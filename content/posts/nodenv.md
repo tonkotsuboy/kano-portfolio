@@ -1,5 +1,6 @@
 ---
 title: "Node.jsのバージョンを自動で切り替えられるnodenvが超便利"
+titleEn: "nodenv switches Node.js versions automatically, and it's great"
 slug: "nodenv"
 date: "2017-04-26T00:00+09:00"
 published: true

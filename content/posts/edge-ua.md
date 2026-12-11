@@ -1,5 +1,6 @@
 ---
 title: "Microsoft Edgeのユーザーエージェントがカオスなので注意"
+titleEn: "Watch out: Microsoft Edge's user agent string is a mess"
 slug: "edge-ua"
 date: "2015-08-05T00:00+09:00"
 published: true

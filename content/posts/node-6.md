@@ -1,5 +1,6 @@
 ---
 title: "Node.js v6.0がリリース！ 大幅にサポートされたES2015の新機能を使ってみよう"
+titleEn: "Node.js v6.0 is out: trying the much-expanded ES2015 support"
 slug: "node-6"
 date: "2016-04-27T00:00+09:00"
 published: true

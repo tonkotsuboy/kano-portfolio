@@ -1,5 +1,6 @@
 ---
 title: "【後編】なぜAI時代に人間がコードを学ぶ意義は「増す」のか"
+titleEn: "Part 2: Why learning to code matters more, not less, in the AI era"
 slug: "ai-professionals-interview-2"
 date: "2026-08-14T00:00+09:00"
 published: true

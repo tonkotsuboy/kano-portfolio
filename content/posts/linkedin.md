@@ -1,5 +1,6 @@
 ---
 title: "LinkedIn Learning「Flexbox 入門」"
+titleEn: "LinkedIn Learning: 'Introduction to Flexbox'"
 slug: "linkedin"
 date: "2017-08-17T00:00+09:00"
 published: true

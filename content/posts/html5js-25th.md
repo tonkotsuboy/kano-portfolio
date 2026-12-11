@@ -1,5 +1,6 @@
 ---
 title: "第25回HTML5+JS勉強会「2016年の常識はこれだ！  HTML5・CSS3の イマドキコーディング技術」"
+titleEn: "25th HTML5+JS Study Group: 'The new normal for 2016: modern HTML5 and CSS3 coding'"
 slug: "html5js-25th"
 date: "2016-10-07T00:00+09:00"
 published: true

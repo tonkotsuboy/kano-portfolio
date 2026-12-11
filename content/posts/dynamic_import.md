@@ -1,5 +1,6 @@
 ---
 title: "全モダンブラウザで使えるJavaScriptのdynamic import（動的読み込み）"
+titleEn: "JavaScript dynamic import now works in every modern browser"
 slug: "dynamic_import"
 date: "2017-11-22T00:00+09:00"
 published: true

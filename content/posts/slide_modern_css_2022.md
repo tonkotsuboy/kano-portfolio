@@ -1,5 +1,6 @@
 ---
 title: "2022年のモダンCSS改"
+titleEn: "Modern CSS in 2022, revised"
 slug: "slide_modern_css_2022"
 date: "2022-07-27T00:00+09:00"
 published: true

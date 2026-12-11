@@ -1,5 +1,6 @@
 ---
 title: "Findy「鹿野さんに聞く！TypeScriptコードレシピ集で磨く実践力」に登壇"
+titleEn: "Speaking at Findy: 'Ask Kano: sharpen your practical skills with TypeScript Code Recipes'"
 slug: "findy_ts_recipe_2026"
 date: "2026-06-30T12:00+09:00"
 published: true

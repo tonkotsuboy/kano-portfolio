@@ -16,6 +16,7 @@ export default defineConfig({
         slug: s.string(),
         thumbnail: s.string().default(""),
         title: s.string(),
+        titleEn: s.string().optional(),
       }),
     },
     posts: {
@@ -36,6 +37,7 @@ export default defineConfig({
           targetUrl: s.string().optional(),
           thumbnail: s.string().default(""),
           title: s.string().max(200),
+          titleEn: s.string().max(200).optional(),
         })
         .transform((data) => ({
           ...data,

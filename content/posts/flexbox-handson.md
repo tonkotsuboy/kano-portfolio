@@ -1,5 +1,6 @@
 ---
 title: "CSS3の新レイアウトFlexboxハンズオン"
+titleEn: "Hands-on with Flexbox, the new CSS3 layout"
 slug: "flexbox-handson"
 date: "2016-10-15T00:00+09:00"
 published: true

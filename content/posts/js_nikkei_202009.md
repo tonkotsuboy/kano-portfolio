@@ -1,5 +1,6 @@
 ---
 title: "日経ソフトウエア 2020年9月号「JavaScriptの最新仕様 ECMAScript 2020」"
+titleEn: "Nikkei Software, September 2020: 'ECMAScript 2020, the latest JavaScript spec'"
 slug: "js_nikkei_202009"
 date: "2020-07-22T00:00+09:00"
 published: true

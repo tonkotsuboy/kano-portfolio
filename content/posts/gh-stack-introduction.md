@@ -1,5 +1,6 @@
 ---
 title: "GitHubにスタック型プルリクエストが登場。gh stackでPRを分割して積み上げよう"
+titleEn: "Stacked pull requests come to GitHub: split and stack your PRs with gh stack"
 slug: "gh-stack-introduction"
 date: "2026-07-31T00:00+09:00"
 published: true

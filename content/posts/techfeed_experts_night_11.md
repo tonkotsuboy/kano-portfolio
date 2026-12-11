@@ -1,5 +1,6 @@
 ---
 title: "TechFeed Experts Night#11 〜 JavaScript/TypeScript最前線"
+titleEn: "TechFeed Experts Night #11: the cutting edge of JavaScript and TypeScript"
 slug: "techfeed_experts_night_11"
 date: "2023-01-18T00:00+09:00"
 published: true

@@ -1,5 +1,6 @@
 ---
 title: "2022年のモダンCSS ～TechFeed Conference 2022講演より"
+titleEn: "Modern CSS in 2022, from my TechFeed Conference 2022 talk"
 slug: "gihyo-tfc005-modern-css"
 date: "2022-08-30T11:25:00+09:00"
 published: true

@@ -1,5 +1,6 @@
 ---
 title: "【前編】バイブコーディングの品質は「コーディング前」で決まる"
+titleEn: "Part 1: Vibe-coding quality is decided before you write any code"
 slug: "ai-professionals-interview-1"
 date: "2026-08-13T00:00+09:00"
 published: true

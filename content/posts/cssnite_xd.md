@@ -1,5 +1,6 @@
 ---
 title: "「動きのあるウェブページを作ろう！Adobe XDからのイマドキコーディング」に登壇しました "
+titleEn: "Speaking at 'Build web pages with motion: modern coding from Adobe XD'"
 slug: "cssnite_xd"
 date: "2022-04-08T00:00+09:00"
 published: true

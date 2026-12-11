@@ -1,5 +1,6 @@
 ---
 title: "CSS Nite Shift14「ウェブデザイン行く年来る年」に登壇しました"
+titleEn: "Speaking at CSS Nite Shift14: 'The year in web design'"
 slug: "cssnite_shift14"
 date: "2020-12-19T00:00+09:00"
 published: true

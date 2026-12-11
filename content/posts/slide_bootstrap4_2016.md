@@ -1,5 +1,6 @@
 ---
 title: "ゼロから始めるbootstrap 4 〜基礎からモバイルアプリへの応用まで〜"
+titleEn: "Bootstrap 4 from scratch: from the basics to mobile apps"
 slug: "slide_bootstrap4_2016"
 date: "2016-03-25T00:00+09:00"
 published: true

@@ -1,5 +1,6 @@
 ---
 title: "console.log()を使うときのおすすめ記述方法"
+titleEn: "My recommended way to write console.log()"
 slug: "js-log"
 date: "2015-07-04T00:00+09:00"
 published: true

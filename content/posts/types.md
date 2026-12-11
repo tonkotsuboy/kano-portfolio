@@ -1,5 +1,6 @@
 ---
 title: "TypeScript 2時代の型定義ファイルの取り扱い方"
+titleEn: "Handling type definition files in the TypeScript 2 era"
 slug: "types"
 date: "2016-06-30T00:00+09:00"
 published: true

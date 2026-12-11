@@ -1,5 +1,6 @@
 ---
 title: "Offers「【Claude Code】鹿野さんが実践するエンジニアの日常業務を爆速にする最新推しツール 大公開」に登壇"
+titleEn: "Speaking at Offers: '[Claude Code] Kano's latest favorite tools for supercharging an engineer's daily work'"
 slug: "offers_claude_code_tools_2026"
 date: "2026-11-26T19:00+09:00"
 published: true

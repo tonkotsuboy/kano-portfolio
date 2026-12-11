@@ -1,5 +1,6 @@
 ---
 title: "Sassなしで入れ子が可能に。CSSネストがブラウザにやってきた"
+titleEn: "Nesting without Sass: native CSS nesting comes to browsers"
 slug: "css-nesting-without-sass"
 date: "2022-11-18T00:00+09:00"
 published: true

@@ -1,5 +1,6 @@
 ---
 title: "Devinを3ヶ月使って得られた知見"
+titleEn: "What I learned from three months with Devin"
 slug: "slide_devin_3months"
 date: "2025-03-26T00:00+09:00"
 published: true

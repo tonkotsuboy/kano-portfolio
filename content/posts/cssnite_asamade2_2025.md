@@ -1,5 +1,6 @@
 ---
 title: "CSSNite「朝までマークアップ2（CSS編）」に登壇"
+titleEn: "Speaking at CSS Nite Asa made Markup 2 (CSS edition)"
 slug: "cssnite_asamade2_2025"
 date: "2025-01-31T00:00+09:00"
 published: true

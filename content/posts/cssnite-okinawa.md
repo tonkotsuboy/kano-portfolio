@@ -1,5 +1,6 @@
 ---
 title: "CSS Nite in Okinawa, vol.10「今見直しておきたいCSS・JavaScriptの新機能」"
+titleEn: "CSS Nite in Okinawa, vol.10: 'New CSS and JavaScript features worth a fresh look'"
 slug: "cssnite-okinawa"
 date: "2019-08-31T00:00+09:00"
 published: true

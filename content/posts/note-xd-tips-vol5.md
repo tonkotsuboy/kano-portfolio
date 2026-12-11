@@ -1,5 +1,6 @@
 ---
 title: "すぐ使えるXD Tips vol.5 - テキストアニメーションをコーディング編"
+titleEn: "Quick XD Tips vol.5: coding text animations"
 slug: "note-xd-tips-vol5"
 date: "2020-12-24T22:22:30+09:00"
 published: true

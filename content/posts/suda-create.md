@@ -1,5 +1,6 @@
 ---
 title: "「今日のスダクリエイト」タグで作ったJavaScriptのコンテンツ"
+titleEn: "JavaScript pieces I made for the 'Today's Suda Create' hashtag"
 slug: "suda-create"
 date: "2017-12-06T00:00+09:00"
 published: true

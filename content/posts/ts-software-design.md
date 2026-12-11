@@ -1,5 +1,6 @@
 ---
 title: "Software Design 2024年5月号「もっとTypeScriptの力を引き出そう」"
+titleEn: "Software Design, May 2024: 'Getting more out of TypeScript'"
 slug: "ts-software-design"
 date: "2024-04-18T00:00+09:00"
 published: true

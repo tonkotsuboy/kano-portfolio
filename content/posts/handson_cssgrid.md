@@ -1,5 +1,6 @@
 ---
 title: "「セミハンズオンで学ぶモダンCSS」  を開催しました"
+titleEn: "I hosted 'Modern CSS, semi-hands-on'"
 slug: "handson_cssgrid"
 date: "2021-01-28T00:00+09:00"
 published: true

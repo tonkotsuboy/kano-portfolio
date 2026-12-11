@@ -1,5 +1,6 @@
 ---
 title: "CSS Nite LP67「デザイナーとコーダーがお届けする、Adobe XDを用いたモダンなウェブ制作」"
+titleEn: "CSS Nite LP67: 'Modern web production with Adobe XD, from a designer and a coder'"
 slug: "cssnite-lp67"
 date: "2020-02-08T00:00+09:00"
 published: true

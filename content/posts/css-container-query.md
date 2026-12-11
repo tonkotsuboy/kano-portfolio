@@ -1,5 +1,6 @@
 ---
 title: "コンテナクエリ @container が全ブラウザ対応。新時代のレスポンシブ対応を完全理解する"
+titleEn: "Container queries (@container) work in every browser: a complete guide to responsive design's new era"
 slug: "css-container-query"
 date: "2023-02-15T00:00+09:00"
 published: true

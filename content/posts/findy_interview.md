@@ -1,5 +1,6 @@
 ---
 title: "Findyさんから、登壇中毒についてのインタビューを受けました"
+titleEn: "Findy interviewed me about my speaking addiction"
 slug: "findy_interview"
 date: "2023-02-07T00:00+09:00"
 published: true

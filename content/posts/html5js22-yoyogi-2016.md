@@ -1,5 +1,6 @@
 ---
 title: "第22回HTML5+JS勉強会 in 代々木に登壇"
+titleEn: "Speaking at the 22nd HTML5+JS Study Group in Yoyogi"
 slug: "html5js22-yoyogi-2016"
 date: "2016-03-25T00:00+09:00"
 published: true

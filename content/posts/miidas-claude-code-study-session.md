@@ -1,5 +1,6 @@
 ---
 title: "ミイダス社内勉強会レポート【鹿野さん】Claude Codeの実践活用"
+titleEn: "Miidas internal study session report: Kano on Claude Code in practice"
 slug: "miidas-claude-code-study-session"
 date: "2026-08-28T15:34+09:00"
 published: true
