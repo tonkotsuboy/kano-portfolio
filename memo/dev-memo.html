@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kano.codes 英語対応 開発メモ</title>
+<meta name="claude:search" content="ポートフォリオサイトを英語に対応させる開発の作業メモ。8段に積んだプルリクエストの計画と状態、設計の判断、動作確認の画面キャプチャ、質問と回答をまとめたページ。ガラスの板を積み重ねた図で、段ごとの進み具合を示す。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* VOICE work: 開発の進み具合を、作者本人と聞き手に見せる作業メモ
+   IDEA kano.codes の Liquid Glass。gh stack の段を、光の上に積んだガラスの板として見せる
+   PICTURE 8 枚のガラス板の積み重ね。下が 1 段目、状態ごとに板の色が変わる
+   COLOUR DESIGN.md のアンビエント背景、キーカラーの黄、文字はニュートラル
+   TYPE Inter + Noto Sans JP（DESIGN.md §3）
+   LAYOUT 上に題と要約、右に積み重ね図。下に計画表、判断、キャプチャ、Q&A。600px 未満は縦に積む */
+:root{color-scheme:light dark;
+--bg:light-dark(oklch(0.954 0.008 240),oklch(0.150 0.041 268));
+--ink:light-dark(oklch(0.267 0.029 256),oklch(0.964 0.002 247));
+--ink2:light-dark(oklch(0.406 0.013 255),oklch(0.704 0.005 286));
+--ink3:light-dark(oklch(0.461 0.014 254),oklch(0.707 0.022 261));
+--card:light-dark(rgba(255,255,255,0.55),oklch(0.249 0.005 286 / 0.55));
+--edge:light-dark(rgba(255,255,255,0.75),rgba(255,255,255,0.10));
+--line:light-dark(rgba(0,0,0,0.08),rgba(255,255,255,0.10));
+--y:oklch(0.787 0.158 79);
+--y-ink:light-dark(oklch(0.407 0.087 64),oklch(0.645 0.139 71));
+--on-y:oklch(0.152 0.018 79);
+--shadow:light-dark(0 2px 8px rgba(0,0,0,0.06),0 2px 8px rgba(0,0,0,0.30));
+--done:light-dark(oklch(0.55 0.12 160),oklch(0.75 0.13 160))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(circle at 20% 20%,light-dark(oklch(0.93 0.04 240 / 0.6),oklch(0.30 0.06 260 / 0.5)) 0,transparent 45%),radial-gradient(circle at 80% 10%,oklch(0.787 0.158 79 / 0.14) 0,transparent 40%),radial-gradient(circle at 90% 80%,light-dark(oklch(0.95 0.055 160 / 0.3),oklch(0.35 0.06 160 / 0.25)) 0,transparent 45%);background-attachment:fixed}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1160px;margin-inline:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-.02em;font-weight:900;margin:0 0 12px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.25;letter-spacing:-.02em;font-weight:800;margin:0 0 16px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px}
+a{color:var(--y-ink)}
+.lead{font-size:17px;color:var(--ink2);max-width:62ch}
+.first{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.fig1{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.fig1 b{display:block;font-size:30px;line-height:1.1;font-weight:900}
+.fig1 span{font-size:13px;color:var(--ink2)}
+.stack{display:flex;flex-direction:column-reverse;gap:8px;perspective:900px}
+.plate{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 16px;border-radius:16px;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);backdrop-filter:blur(12px);transform:rotateX(14deg);transform-origin:bottom}
+.plate .n{font-weight:900;font-size:20px;color:var(--ink3)}
+.plate .t{font-weight:600;font-size:15px;line-height:1.35}
+.plate .t small{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.plate.now{border-color:oklch(0.787 0.158 79 / 0.6);background:color-mix(in oklch,var(--card),oklch(0.787 0.158 79) 14%)}
+.plate.done{border-color:color-mix(in oklch,var(--done),transparent 50%)}
+.pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);color:var(--ink2)}
+.now .pill{background:var(--y);color:var(--on-y);border-color:transparent}
+.done .pill{color:var(--done);border-color:currentColor}
+.trunk{font-size:13px;color:var(--ink3);padding:4px 16px;border-top:2px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:28px;padding:clamp(18px,3vw,28px);box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--ink2);font-weight:600}
+td.k{font-weight:900;white-space:nowrap}
+code{font-family:"SF Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.opt{border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.opt.pick{border-color:oklch(0.787 0.158 79 / 0.6);background:oklch(0.787 0.158 79 / 0.08)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--y);color:var(--on-y);margin-bottom:8px}
+ul{margin:0;padding-inline-start:1.2em}
+li{margin-bottom:4px}
+.qa dt{font-weight:700;margin-top:14px}
+.qa dd{margin:4px 0 0;color:var(--ink2)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.shots figure{margin:0}
+.shots img{max-width:100%;border-radius:12px;border:1px solid var(--line)}
+.shots figcaption{font-size:13px;color:var(--ink2);margin-top:6px}
+.muted{color:var(--ink3);font-size:14px}
+nav.scroll{display:flex;gap:8px;padding-block:8px}
+nav.scroll a{flex:none;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--edge)}
+.sec{margin-top:clamp(20px,3vw,36px)}
+@media(max-width:860px){.first{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack-t thead{display:none}.stack-t tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack-t td{display:flex;justify-content:space-between;gap:12px;border:0}.stack-t td::before{content:attr(data-l);color:var(--ink2);font-size:12px;flex:none}.figs b{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.plate.now{animation:lift 2.4s cubic-bezier(0.4,0,0.2,1) infinite alternate}}
+@keyframes lift{to{transform:rotateX(14deg) translateY(-3px)}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap first">
+<div>
+<h1>kano.codes を英語で読めるようにする</h1>
+<p class="lead">海外の人が、登壇・記事・連絡先を英語で読めるようにします。日本語の URL はそのまま、英語は <code>/en</code> の下に置きます。作業は gh stack で 8 段に分け、1 段 1 PR で出します。</p>
+<div class="figs">
+<div class="fig1"><b id="f-done">1 / 8</b><span>出した PR</span></div>
+<div class="fig1"><b id="f-now">1 段目</b><span>push 済みの最上段</span></div>
+<div class="fig1"><b>202 件</b><span>英語タイトルを付ける記事</span></div>
+</div>
+</div>
+<div>
+<div class="stack" id="stack"></div>
+<div class="trunk">main（ここから積む）</div>
+</div>
+</div>
+</header>
+
+<div class="band" style="padding-top:0">
+<div class="wrap">
+<nav class="scroll" aria-label="このページの見出し"><a href="#plan">段ごとの計画</a><a href="#design">設計の判断</a><a href="#flow">進め方</a><a href="#shots">動作確認</a><a href="#qa">質問と回答</a></nav>
+
+<section class="card sec" id="plan">
+<h2>8 段の計画と状態</h2>
+<p class="muted">下の段ほど先に作ります。各段は <code>/verify</code> を通し、確かめられる状態で終えます。</p>
+<div class="scroll"><table class="stack-t"><thead><tr><th>段</th><th>変えること</th><th>見た目</th><th>確かめ方</th><th>状態</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section class="card sec" id="design">
+<h2>ルーティングは route group で分け、proxy を足さない</h2>
+<p>日本語をルートに残したまま英語を <code>/en</code> に置くと、<code>&lt;html lang&gt;</code> を言語ごとに変える必要があります。Next.js 16.5 の公式ガイドが示す案と、手元で静的に済む案を比べました。</p>
+<div class="two">
+<div class="opt pick"><span class="tag">採用</span><h3>A. route group で root layout を 2 つにする</h3>
+<ul><li><code>app/(ja)/</code> に今のページを移し、<code>app/(en)/en/</code> を足す</li><li>どちらの layout も同じ <code>RootDocument</code> に <code>lang</code> を渡すだけ</li><li>全ページが今と同じく静的なまま。リクエストごとの処理が増えない</li><li>言語をまたぐ移動はフルロードになる（切り替え時だけなので許容）</li></ul></div>
+<div class="opt"><h3>B. <code>app/[lang]</code> と proxy の rewrite</h3>
+<ul><li>公式ガイドの形。<code>next/root-params</code> で lang をどこでも読める</li><li>ルートの日本語 URL を <code>/ja</code> へ rewrite する proxy が全リクエストで動く</li><li><code>/ja/...</code> が直に開けてしまうので、redirect の手当ても要る</li><li>静的ファイルや feed、sitemap を matcher から外す管理が続く</li></ul></div>
+</div>
+<p class="sec">どちらの案でも root layout が 1 つでなくなるため、合わない URL の 404 には <code>global-not-found.tsx</code>（<code>experimental.globalNotFound</code>）を使います。</p>
+<h3 class="sec">辞書の形</h3>
+<ul>
+<li><code>Lang = "ja" | "en"</code>。日本語の辞書を正とし、英語の辞書は <code>satisfies Dictionary</code> で同じ形を強制します。訳し漏れは型エラーになります。</li>
+<li>辞書はサーバーで読むだけにし、クライアントの JS に載せません。Client Component（ArticleGrid など）には必要な文言だけを props で渡します。</li>
+<li>翻訳しないもの：リンク先の外部記事、記事の本文（<code>hasDetail</code> の body）。英語版の一覧では、元の記事が日本語であることを印で示します。</li>
+</ul>
+<h3 class="sec">段の分け方で一つだけ動かすこと</h3>
+<p><code>&lt;html lang="en"&gt;</code> は 4 段目で入ります。<code>/en</code> を lang="ja" のまま出すと読み上げや検索が誤るためです。6 段目は hreflang、sitemap、metadata、OGP、構造化データの言語を受け持ちます。段の数は 8 のままです。</p>
+</section>
+
+<section class="card sec" id="flow">
+<h2>クラウドで作り、手元の PC で PR を出す</h2>
+<div class="two">
+<div><h3>クラウド（このスレッド）</h3><ul><li>コードを書き、<code>/verify</code> とビルドを通す</li><li>ヘッドレスの Chrome でページと Storybook を撮る</li><li>変更の前後の画像を比べ、差分の画素数を数える（1〜3 段目）</li><li>段ごとのブランチを push する</li></ul></div>
+<div><h3>手元の PC（Remote Control）</h3><ul><li><code>gh pr create --attach</code> で Verification に画像を貼る</li><li><code>gh stack link</code> で PR を stack としてつなぐ</li><li>クラウドの gh には stack 拡張と <code>--attach</code> がないため、ここだけ任せる</li></ul></div>
+</div>
+<p class="muted sec">コミットの author は tonkotsuboy。main への push、マージ、Vercel の設定変更はしません。PR は ready for review で出し、マージは鹿野さんが決めます。</p>
+</section>
+
+<section class="card sec" id="shots">
+<h2>動作確認のキャプチャ</h2>
+<p class="muted" id="shots-empty">1 段目の PR を出したら、変更の前後のキャプチャをここに載せます。</p><p class="muted">1〜3 段目は、main 同士で撮り直したときの揺らぎ（トップのモバイルで 2,695 px、他は 0）を基準に、前後を画素で比べています。</p>
+<div class="shots" id="shotlist"></div>
+</section>
+
+<section class="card sec" id="qa">
+<h2>質問と回答</h2>
+<dl class="qa" id="qalist"></dl>
+</section>
+<p class="muted sec">最終更新：2026-12-12 00:58 JST</p>
+</div>
+</div>
+
+<script>
+{
+const stages=[
+{n:1,t:"土台",d:"言語の型、辞書の読み込み、言語ごとのルーティング",look:"変わらない",check:"前後のキャプチャを画素で比べる",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/480",prn:"480"},
+{n:2,t:"ヘッダーとフッター",d:"文言を辞書に移す（日本語のまま）",look:"変わらない",check:"前後のキャプチャ、Storybook",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/481",prn:"481"},
+{n:3,t:"トップ・about・contact",d:"文言を辞書に移す（日本語のまま）",look:"変わらない",check:"前後のキャプチャ、Storybook、操作の確認",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/482",prn:"482"},
+{n:4,t:"英語版 /en",d:"英語の辞書を足し、/en で英語版を出す",look:"/en が増える",check:"英語版のキャプチャ、対訳表",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/484",prn:"484"},
+{n:5,t:"言語の切り替え",d:"切り替え UI と Storybook の英語版ストーリー",look:"ヘッダーに切り替え",check:"Storybook とページのキャプチャ",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/485",prn:"485"},
+{n:6,t:"SEO",d:"hreflang、sitemap、metadata、OGP を言語ごとに",look:"変わらない（head のみ）",check:"出力した HTML と sitemap を照合",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/486",prn:"486"},
+{n:7,t:"記事と登壇",d:"206 件の英語タイトル、種別名の英語化、「Japanese」の印",look:"英語の一覧が英語に",check:"キャプチャ、対訳表",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/487",prn:"487"},
+{n:8,t:"RSS",d:"/en/feed.xml を足し、RSS の自動検出リンクを各ページに戻す",look:"変わらない",check:"/feed.xml と /en/feed.xml を検証",st:"done",pr:"https://github.com/tonkotsuboy/kano-portfolio/pull/488",prn:"488"}
+];
+const label={todo:"これから",now:"PR 準備中",done:"PR 済み"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+document.getElementById("stack").innerHTML=stages.map(s=>`<div class="plate ${s.st}"><span class="n">${s.n}</span><span class="t">${esc(s.t)}<small>${esc(s.d)}</small></span><span class="pill">${s.pr?`<a href="${esc(s.pr)}">#${esc(s.prn)}</a>`:label[s.st]}</span></div>`).join("");
+document.getElementById("rows").innerHTML=stages.map(s=>`<tr><td class="k" data-l="段">${s.n}. ${esc(s.t)}</td><td data-l="変えること">${esc(s.d)}</td><td data-l="見た目">${esc(s.look)}</td><td data-l="確かめ方">${esc(s.check)}</td><td data-l="状態">${s.pr?`<a href="${esc(s.pr)}">#${esc(s.prn)}</a>`:label[s.st]}</td></tr>`).join("");
+const done=stages.filter(s=>s.st==="done").length;
+document.getElementById("f-done").textContent=`${done} / 8`;
+const now=[...stages].reverse().find(s=>s.st==="now");
+document.getElementById("f-now").textContent=now?`${now.n} 段目`:"完了";
+const qa=[
+{q:"pstack の poteto mode は使える？",a:"プラグインは入っていたが、poteto-mode は本人が呼んだときだけ動く設定。鹿野さんが /pstack:poteto-mode を打ち、そこから開始した。"},
+{q:"gh stack はクラウドで使える？",a:"使えない（拡張が入らず、gh も --attach 非対応の版）。PR の作成と stack のリンクは手元の PC に Remote Control で任せる。"},
+{q:".next-docs がリポジトリにない",a:"node_modules/next/dist/docs に同じ版（16.5.1）のドキュメントが入っているので、そちらを読んで書く。"},
+{q:"Remote Control に ~/git 全体を渡す必要は？",a:"ない。gh は --repo で PR を作れる。本文と画像は作業用ブランチ i18n/pr-assets に置き、手元が取ってきて yomiyasu で推敲してから gh pr create --attach する。"},
+{q:"レビュー依頼が付かない",a:"PR を作る gh が鹿野さん本人のアカウントのため、GitHub が本人へのレビュー依頼を受け付けない。assignee だけ付ける。"},
+{q:"<html lang> を 6 段目でなく 4 段目で入れてよい？",a:"/en を lang=ja のまま出さないため、4 段目で入れる。段の数は変えない。"},
+{q:"hreflang の x-default はどちら？",a:"日本語に向けた。記事の詳細ページは日本語だけなので hreflang を付けない。"},
+{q:"記事タイトルの英語訳はどこに持つ？",a:"各記事の frontmatter に任意の titleEn として持つ。書き忘れても英語版に日本語のタイトルが出るだけでビルドは落ちない。"},
+{q:"RSS の自動検出リンクが main でも消えていた",a:"page の alternates が layout のものを丸ごと置き換えるため、404 にしか出ていなかった。8 段目で pageMetadata に入れて直した。"}
+];
+document.getElementById("qalist").innerHTML=qa.map(x=>`<dt>${esc(x.q)}</dt><dd>${esc(x.a)}</dd>`).join("");
+const shots=[
+{src:"memo-shots/pr1-about.png",cap:"1 段目 about。左が main、右が PR。画素の差分 0"},
+{src:"memo-shots/pr1-404.png",cap:"1 段目 404。global-not-found に替えても差分 0"},
+{src:"memo-shots/pr2-header.png",cap:"2 段目 Storybook の Header。差分 0"},
+{src:"memo-shots/pr3-articlegrid.png",cap:"3 段目 Storybook の ArticleGrid（該当なし）。差分 0"},
+{src:"memo-shots/pr7-en-top.png",cap:"7 段目 英語版のトップ。タイトルが英語になり、日付の横に Japanese の印"},
+{src:"memo-shots/pr7-en-works-mobile.png",cap:"7 段目 英語版 WORKS のカード（モバイル）。種別も英語"}
+];
+if(shots.length){document.getElementById("shots-empty").hidden=true;document.getElementById("shotlist").innerHTML=shots.map(s=>`<figure><img src="${s.src}" alt="${esc(s.cap)}"><figcaption>${esc(s.cap)}</figcaption></figure>`).join("")}
+}
+</script>
+</body>
+</html>
