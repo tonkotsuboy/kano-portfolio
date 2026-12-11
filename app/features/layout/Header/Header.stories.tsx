@@ -34,3 +34,10 @@ export const ContactActive: Story = {
     currentPath: "/contact",
   },
 };
+
+export const EnglishAboutActive: Story = {
+  args: {
+    currentPath: "/about",
+    lang: "en",
+  },
+};
