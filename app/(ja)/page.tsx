@@ -35,7 +35,7 @@ const HomePage: FC = () => {
 
   return (
     <div className={styles.root}>
-      <Header currentPath="/" />
+      <Header currentPath="/" lang="ja" />
       <main id="main-content" tabIndex={-1} className={styles.main}>
         <h1 className={styles.visuallyHidden}>鹿野壮のポートフォリオ - WORKS</h1>
         <Pickup

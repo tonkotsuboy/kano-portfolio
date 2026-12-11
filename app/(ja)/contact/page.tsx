@@ -62,7 +62,7 @@ const contacts = [
 const ContactPage: NextPage = () => {
   return (
     <div className={styles.shell}>
-      <Header currentPath="/contact" />
+      <Header currentPath="/contact" lang="ja" />
       <main id="main-content" tabIndex={-1} className={styles.main}>
         <div className={styles.page}>
           <div className={styles.hero}>

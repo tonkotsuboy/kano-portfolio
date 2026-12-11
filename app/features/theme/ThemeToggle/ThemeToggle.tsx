@@ -6,14 +6,15 @@ import { useTheme } from "../ThemeProvider/ThemeProvider";
 
 import styles from "./ThemeToggle.module.css";
 
+import type { Dictionary } from "../../../i18n/dictionaries";
 import type { FC } from "react";
 
 const POPOVER_ID = "theme-toggle-popover";
 
 const options = [
-  { icon: Sun, label: "ライトテーマ", value: "light" },
-  { icon: Moon, label: "ダークテーマ", value: "dark" },
-  { icon: Monitor, label: "システム", value: "system" },
+  { icon: Sun, value: "light" },
+  { icon: Moon, value: "dark" },
+  { icon: Monitor, value: "system" },
 ] as const;
 
 // Invoker Commands（command / commandfor）は Safari 26.2 / Firefox 144 以降。未対応ブラウザでは
@@ -22,7 +23,11 @@ const options = [
 const supportsInvokerCommands = (): boolean =>
   typeof HTMLButtonElement !== "undefined" && "commandForElement" in HTMLButtonElement.prototype;
 
-export const ThemeToggle: FC = () => {
+type ThemeToggleProps = {
+  labels: Dictionary["themeToggle"];
+};
+
+export const ThemeToggle: FC<ThemeToggleProps> = ({ labels }) => {
   const { mode, setMode, theme } = useTheme();
   const ButtonIcon = theme === "dark" ? Moon : Sun;
 
@@ -35,7 +40,7 @@ export const ThemeToggle: FC = () => {
         commandfor={POPOVER_ID}
         command="toggle-popover"
         aria-haspopup="menu"
-        aria-label="テーマを切り替え"
+        aria-label={labels.toggleLabel}
         onClick={() => {
           if (!supportsInvokerCommands()) {
             document.getElementById(POPOVER_ID)?.togglePopover?.();
@@ -52,7 +57,7 @@ export const ThemeToggle: FC = () => {
         className={styles.menu}
         popover="auto"
         role="menu"
-        aria-label="テーマ選択"
+        aria-label={labels.menuLabel}
       >
         {options.map((option) => (
           <li key={option.value} role="presentation">
@@ -71,7 +76,7 @@ export const ThemeToggle: FC = () => {
               }}
             >
               <option.icon className={styles.menuIcon} size={16} />
-              <span className={styles.menuLabel}>{option.label}</span>
+              <span className={styles.menuLabel}>{labels[option.value]}</span>
               {mode === option.value && (
                 <Check className={styles.checkIcon} size={16} />
               )}

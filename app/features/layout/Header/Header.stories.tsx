@@ -3,6 +3,9 @@ import { Header } from "./Header";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const meta = {
+  args: {
+    lang: "ja",
+  },
   component: Header,
   parameters: {
     layout: "fullscreen",

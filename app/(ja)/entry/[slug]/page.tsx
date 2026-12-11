@@ -111,7 +111,7 @@ const Page = async ({ params }: Params) => {
 
   return (
     <>
-      <Header currentPath="/" />
+      <Header currentPath="/" lang="ja" />
       <main id="main-content" tabIndex={-1} className={styles.surface}>
         <div className={styles.progress} aria-hidden="true" />
         <article className={styles.article}>

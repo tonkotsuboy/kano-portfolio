@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className={styles.shell}>
-      <Header currentPath="" />
+      <Header currentPath="" lang="ja" />
       <main id="main-content" tabIndex={-1} className={styles.main}>
         <div className={styles.page}>
           <p className={styles.code}>404</p>

@@ -130,7 +130,7 @@ const interviews = [
 const AboutPage: NextPage = () => {
   return (
     <div className={styles.shell}>
-      <Header currentPath="/about" />
+      <Header currentPath="/about" lang="ja" />
       <main id="main-content" tabIndex={-1} className={styles.main}>
         <div className={styles.page}>
           {/* Profile Hero */}

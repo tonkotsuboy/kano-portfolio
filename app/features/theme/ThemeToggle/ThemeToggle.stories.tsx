@@ -1,3 +1,4 @@
+import { getDictionary } from "../../../i18n/dictionaries";
 import { ThemeProvider } from "../ThemeProvider/ThemeProvider";
 
 import { ThemeToggle } from "./ThemeToggle";
@@ -21,4 +22,8 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  args: {
+    labels: getDictionary("ja").themeToggle,
+  },
+};
