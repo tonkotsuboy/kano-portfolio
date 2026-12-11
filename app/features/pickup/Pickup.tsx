@@ -4,11 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Temporal } from "temporal-polyfill-lite";
 
+import { getDictionary } from "../../i18n/dictionaries";
 import hoverStyles from "../../styles/card-hover.module.css";
 
 import styles from "./Pickup.module.css";
 
 import type { PickupItem } from "./PickupItem";
+import type { Lang } from "../../i18n/dictionaries";
 import type { FC, ReactNode } from "react";
 
 function formatDate(dateStr: string): string {
@@ -23,11 +25,12 @@ function formatDate(dateStr: string): string {
 }
 
 type CardProps = {
+  ctaLabel: string;
   item: PickupItem;
   priority?: boolean;
 }
 
-const PickupCard: FC<CardProps> = ({ item, priority = false }) => {
+const PickupCard: FC<CardProps> = ({ ctaLabel, item, priority = false }) => {
   const hasThumbnail = item.thumbnail.length > 0;
   const className = clsx(styles.card, hoverStyles.card);
 
@@ -60,7 +63,7 @@ const PickupCard: FC<CardProps> = ({ item, priority = false }) => {
       {/* Row 4: Footer */}
       <div className={styles.footRow}>
         <span className={styles.ctaBtn}>
-          {item.ctaLabel}
+          {ctaLabel}
           {item.external ? (
             <ArrowUpRight aria-hidden size={12} />
           ) : (
@@ -87,15 +90,18 @@ type Props = {
   eyebrow: string;
   headingId: string;
   items: PickupItem[];
+  lang: Lang;
   /** 先頭カードの画像を優先読み込みするか。ページ内で最初に表示されるセクションだけ true にする */
   priority?: boolean;
   title: string;
 }
 
-export const Pickup: FC<Props> = ({ eyebrow, headingId, items, priority = false, title }) => {
+export const Pickup: FC<Props> = ({ eyebrow, headingId, items, lang, priority = false, title }) => {
   if (items.length === 0) {
     return null;
   }
+
+  const dictionary = getDictionary(lang);
 
   return (
     <section className={styles.section} aria-labelledby={headingId}>
@@ -110,7 +116,12 @@ export const Pickup: FC<Props> = ({ eyebrow, headingId, items, priority = false,
 
         <div className={styles.grid}>
           {items.map((item, index) => (
-            <PickupCard key={item.slug} item={item} priority={priority && index === 0} />
+            <PickupCard
+              key={item.slug}
+              ctaLabel={dictionary.pickup.cta[item.cta]}
+              item={item}
+              priority={priority && index === 0}
+            />
           ))}
         </div>
       </div>

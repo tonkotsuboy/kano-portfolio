@@ -42,6 +42,7 @@ const HomePage: FC = () => {
           eyebrow="Upcoming"
           headingId="upcoming-heading"
           items={upcomingItems}
+          lang="ja"
           priority
           title="登壇予定"
         />
@@ -49,6 +50,7 @@ const HomePage: FC = () => {
           eyebrow="Pickup"
           headingId="pickup-heading"
           items={pickupItems}
+          lang="ja"
           priority={upcomingItems.length === 0}
           title="ピックアップ"
         />

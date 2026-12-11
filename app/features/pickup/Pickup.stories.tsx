@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const SAMPLE_ITEMS: PickupItem[] = [
   {
-    ctaLabel: "詳しく見る",
+    cta: "details",
     date: "2026-05-25T00:00+09:00",
     external: false,
     href: "/entry/ts-code-recipe",
@@ -15,7 +15,7 @@ const SAMPLE_ITEMS: PickupItem[] = [
     title: "『TypeScriptコードレシピ集』を執筆しました。TypeScript/JavaScript逆引き入門書",
   },
   {
-    ctaLabel: "記事を読む",
+    cta: "read",
     date: "2026-05-20T00:00+09:00",
     external: true,
     href: "https://zenn.dev/ubie_dev/articles/modern-web-guidance",
@@ -25,7 +25,7 @@ const SAMPLE_ITEMS: PickupItem[] = [
     title: "GoogleのModern Web Guidanceスキル登場。AIが古いCSS・JSを書く問題を解決する",
   },
   {
-    ctaLabel: "参加申し込み",
+    cta: "apply",
     date: "2026-06-03T21:00:00+09:00",
     external: true,
     href: "https://cssnite.doorkeeper.jp/events/197436",
@@ -54,6 +54,7 @@ export const Default: Story = {
     eyebrow: "Pickup",
     headingId: "pickup-heading",
     items: SAMPLE_ITEMS,
+    lang: "ja",
     title: "ピックアップ",
   },
 };

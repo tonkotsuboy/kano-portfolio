@@ -13,6 +13,13 @@ export const ja = {
     },
     navLabel: "メインナビゲーション",
   },
+  pickup: {
+    cta: {
+      apply: "参加申し込み",
+      details: "詳しく見る",
+      read: "記事を読む",
+    },
+  },
   skipNav: "メインコンテンツへスキップ",
   themeToggle: {
     dark: "ダークテーマ",
