@@ -13,15 +13,13 @@ _Requested by **とんこつ** · [project thread](https://claude.ai/code/projec
 - sitemap に英語の 3 ページを足し、各 URL に日英の代替リンク（`xhtml:link`）を付けました。
 
 ## Scope
-- 対象はトップ・自己紹介・連絡先の 3 ページです。記事の詳細ページは日本語だけなので hreflang を付けません。
-- 画面の見た目は変えていません（`<head>` と sitemap だけ）。
+- 対象はトップ・自己紹介・連絡先の 3 ページです。記事の詳細は日本語だけなので hreflang を付けません。見た目は変えていません。
 
 ## Tradeoffs
 - 言語の自動判定やリダイレクトはしません。どちらの言語でも同じ URL が同じ内容を返すので、キャッシュと検索エンジンの扱いが単純です。
 
 ## Blast Radius
-- 日本語ページの canonical は以前と同じ URL です（トップは末尾の `/` なし）。変わるのは hreflang・`og:locale`・`og:url` が増えることです。
-- 不具合があっても検索の表示に関わるだけで、ページの表示や操作には影響しません。
+- 日本語ページの canonical は以前と同じ URL で、hreflang などが増えるだけです。影響は検索の表示に限られ、ページの表示や操作には及びません。
 
 ## Verification
 - `/verify` 相当（tcm、velite、ESLint、Stylelint、Markuplint、Vitest 82 件）、`tsc`、`next build` がすべて通りました。sitemap のテストに英語ページと代替 URL の確認を足しました。
@@ -36,7 +34,7 @@ _Requested by **とんこつ** · [project thread](https://claude.ai/code/projec
 <meta property="og:locale" content="en_US"/>
 ```
 
-- `/sitemap.xml` は日英 6 ページと記事 18 件を並べ、日英のページに代替リンクが付くことを確認しました。見た目は変わらないのでスクショはありません。
+- `/sitemap.xml` は日英 6 ページと記事 18 件を並べ、日英のページに代替リンクが付くことを確認しました。画面の変化はないのでスクショはありません。
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
