@@ -1,4 +1,15 @@
 export const ja = {
+  articleGrid: {
+    all: "すべて",
+    clearSearch: "検索をクリア",
+    empty: "記事が見つかりませんでした。",
+    filterLabel: "記事フィルター",
+    resultCount: "{count} 件",
+    searchAreaLabel: "記事の検索とフィルター",
+    searchLabel: "記事を検索",
+    searchPlaceholder: "記事タイトル・タグで検索",
+    title: "WORKS",
+  },
   footer: {
     copyright: "© 2026 Takeshi Kano. All rights reserved.",
     socialLabel: "ソーシャルリンク",

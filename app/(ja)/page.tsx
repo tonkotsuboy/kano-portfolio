@@ -6,6 +6,7 @@ import { Header } from "../features/layout/Header/Header";
 import { buildPickupItems, buildUpcomingItems } from "../features/pickup/buildPickupItems";
 import { Pickup } from "../features/pickup/Pickup";
 import { ArticleGrid } from "../features/posts/ArticleGrid/ArticleGrid";
+import { getDictionary } from "../i18n/dictionaries";
 import { compareByDateDesc } from "../lib/dateCompare";
 
 import styles from "./page.module.css";
@@ -54,7 +55,7 @@ const HomePage: FC = () => {
           priority={upcomingItems.length === 0}
           title="ピックアップ"
         />
-        <ArticleGrid posts={publishedPosts} />
+        <ArticleGrid labels={getDictionary("ja").articleGrid} posts={publishedPosts} />
       </main>
       <Footer lang="ja" />
     </div>

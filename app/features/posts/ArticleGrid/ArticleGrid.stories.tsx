@@ -1,5 +1,7 @@
 import { Temporal } from "temporal-polyfill-lite";
 
+import { getDictionary } from "../../../i18n/dictionaries";
+
 import { ArticleGrid } from "./ArticleGrid";
 
 import type { Post } from "@/.velite";
@@ -32,6 +34,9 @@ const generatePosts = (count: number): Post[] =>
   }));
 
 const meta = {
+  args: {
+    labels: getDictionary("ja").articleGrid,
+  },
   component: ArticleGrid,
   parameters: {
     layout: "fullscreen",

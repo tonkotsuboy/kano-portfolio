@@ -8,15 +8,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Temporal } from "temporal-polyfill-lite";
 
 import { SiteUrl } from "../../../constants";
+import { formatMessage } from "../../../i18n/format";
 import { getThumbnailUrl, isLogoLikeThumbnail } from "../../../lib/thumbnail";
 import hoverStyles from "../../../styles/card-hover.module.css";
 
 import styles from "./ArticleGrid.module.css";
 
+import type { Dictionary } from "../../../i18n/dictionaries";
 import type { Post } from "@/.velite";
 import type { FC } from "react";
 
 type Props = {
+  labels: Dictionary["articleGrid"];
   posts: Post[];
 }
 
@@ -36,7 +39,7 @@ function formatArticleDate(dateStr: string): { day: string; full: string; month:
   return { day, full, month };
 }
 
-export const ArticleGrid: FC<Props> = ({ posts }) => {
+export const ArticleGrid: FC<Props> = ({ labels, posts }) => {
   const [selectedTag, setSelectedTag] = useState<string>("all");
   const [keyword, setKeyword] = useState<string>("");
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_COUNT);
@@ -121,14 +124,14 @@ export const ArticleGrid: FC<Props> = ({ posts }) => {
     <section className={styles.section}>
       <div className={styles.container}>
         <div className={styles.sectionHead}>
-          <h2 className={styles.sectionTitle}>WORKS</h2>
+          <h2 className={styles.sectionTitle}>{labels.title}</h2>
         </div>
 
         {/* Search & Filter
             Baseline 2023: <search> 要素で検索領域をセマンティックにマークアップ。
             role="search" 相当のランドマークを HTML だけで提供する。
             Active 判定は `aria-pressed` をそのまま CSS セレクタで使い、クラスの二重管理を排除。 */}
-        <search className={styles.filterArea} aria-label="記事の検索とフィルター">
+        <search className={styles.filterArea} aria-label={labels.searchAreaLabel}>
           <div className={styles.searchBox}>
             <Search size={16} aria-hidden className={styles.searchIcon} />
             <input
@@ -137,13 +140,13 @@ export const ArticleGrid: FC<Props> = ({ posts }) => {
               onChange={(event) => {
                 setKeyword(event.target.value);
               }}
-              placeholder="記事タイトル・タグで検索"
-              aria-label="記事を検索"
+              placeholder={labels.searchPlaceholder}
+              aria-label={labels.searchLabel}
             />
           </div>
 
           {allTags.length > 0 && (
-            <div className={styles.tagsContainer} role="group" aria-label="記事フィルター">
+            <div className={styles.tagsContainer} role="group" aria-label={labels.filterLabel}>
               <button
                 type="button"
                 aria-pressed={selectedTag === "all"}
@@ -152,7 +155,7 @@ export const ArticleGrid: FC<Props> = ({ posts }) => {
                   setSelectedTag("all");
                 }}
               >
-                すべて
+                {labels.all}
               </button>
               {allTags.map((tag) => (
                 <button
@@ -264,7 +267,7 @@ export const ArticleGrid: FC<Props> = ({ posts }) => {
           </ul>
         ) : (
           <div className={styles.emptyState}>
-            <p>記事が見つかりませんでした。</p>
+            <p>{labels.empty}</p>
             <button
               type="button"
               className={styles.clearButton}
@@ -273,7 +276,7 @@ export const ArticleGrid: FC<Props> = ({ posts }) => {
                 setSelectedTag("all");
               }}
             >
-              検索をクリア
+              {labels.clearSearch}
             </button>
           </div>
         )}
@@ -284,7 +287,7 @@ export const ArticleGrid: FC<Props> = ({ posts }) => {
         )}
 
         <div className={styles.resultCount}>
-          {filteredPosts.length} 件
+          {formatMessage(labels.resultCount, { count: filteredPosts.length })}
         </div>
       </div>
     </section>
