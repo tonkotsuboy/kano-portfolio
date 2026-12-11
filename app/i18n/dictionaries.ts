@@ -1,6 +1,7 @@
+import { en } from "./en";
 import { ja } from "./ja";
 
-const dictionaries = { ja } as const;
+const dictionaries = { en, ja } as const;
 
 export type Lang = keyof typeof dictionaries;
 

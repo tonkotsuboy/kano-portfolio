@@ -1,3 +1,5 @@
+import { basicDescription, SiteTitle } from "../constants";
+
 export const ja = {
   about: {
     bio: [
@@ -79,6 +81,10 @@ export const ja = {
       details: "詳しく見る",
       read: "記事を読む",
     },
+  },
+  site: {
+    description: basicDescription,
+    title: SiteTitle,
   },
   skipNav: "メインコンテンツへスキップ",
   themeToggle: {

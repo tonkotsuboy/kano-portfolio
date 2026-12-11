@@ -8,4 +8,10 @@ describe("localizedPath", () => {
     expect(localizedPath("ja", "/about")).toBe("/about");
     expect(localizedPath("ja", "/contact")).toBe("/contact");
   });
+
+  test("英語のページは /en の下に置き、トップは末尾のスラッシュを付けない", () => {
+    expect(localizedPath("en", "/")).toBe("/en");
+    expect(localizedPath("en", "/about")).toBe("/en/about");
+    expect(localizedPath("en", "/contact")).toBe("/en/contact");
+  });
 });

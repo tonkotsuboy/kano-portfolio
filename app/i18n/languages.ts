@@ -5,6 +5,7 @@ export type PagePath = "/" | "/about" | "/contact";
 
 /** 言語ごとに Intl へ渡すロケールと、ページを置く URL の接頭辞（日本語はルート直下） */
 const languages = {
+  en: { intlLocale: "en-US", pathPrefix: "/en" },
   ja: { intlLocale: "ja-JP", pathPrefix: "" },
 } satisfies Record<Lang, { intlLocale: string; pathPrefix: string }>;
 
