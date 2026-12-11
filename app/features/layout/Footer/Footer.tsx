@@ -3,6 +3,7 @@ import { siGithub, siX } from "simple-icons";
 
 import { SimpleIcon } from "../../../components/ui/icons/SimpleIcon";
 import { getDictionary } from "../../../i18n/dictionaries";
+import { feedPath } from "../../../i18n/languages";
 
 import styles from "./Footer.module.css";
 
@@ -42,13 +43,15 @@ const socialLinks = [
     isExternal: true,
     label: "LinkedIn",
   },
-  {
-    href: "/feed.xml",
-    icon: <Rss className={styles.socialIcon} aria-hidden />,
-    isExternal: false,
-    label: "RSS",
-  },
 ];
+
+// RSS はページの言語のフィードへ向ける
+const rssLink = (lang: Lang) => ({
+  href: feedPath(lang),
+  icon: <Rss className={styles.socialIcon} aria-hidden />,
+  isExternal: false,
+  label: "RSS",
+});
 
 type FooterProps = {
   lang: Lang;
@@ -64,7 +67,7 @@ export const Footer: FC<FooterProps> = ({ lang }) => {
           <p className={styles.copyright}>{dictionary.footer.copyright}</p>
 
           <nav className={styles.socialLinks} aria-label={dictionary.footer.socialLabel}>
-            {socialLinks.map((social) => (
+            {[...socialLinks, rssLink(lang)].map((social) => (
               <a
                 key={social.label}
                 href={social.href}

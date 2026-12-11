@@ -1,7 +1,7 @@
 import { ogImageUrl, TwitterId } from "../constants";
 
 import { getDictionary } from "./dictionaries";
-import { alternateUrls, localizedUrl, ogLocale } from "./languages";
+import { alternateUrls, feedUrl, localizedUrl, ogLocale } from "./languages";
 
 import type { Lang } from "./dictionaries";
 import type { PagePath } from "./languages";
@@ -32,6 +32,8 @@ export const pageMetadata = (
     alternates: {
       canonical: url,
       languages: alternateUrls(path),
+      // page の alternates は layout のものを置き換えるので、RSS の自動検出もここで出す
+      types: { "application/rss+xml": feedUrl(lang) },
     },
     description,
     openGraph: {

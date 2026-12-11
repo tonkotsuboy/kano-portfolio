@@ -8,6 +8,7 @@ import { Temporal } from "temporal-polyfill-lite";
 import { ogImageUrl, SiteUrl, WithSiteTitle } from "../../../constants";
 import { Footer } from "../../../features/layout/Footer/Footer";
 import { Header } from "../../../features/layout/Header/Header";
+import { feedUrl } from "../../../i18n/languages";
 import { metadata } from "../../layout";
 
 import { ArticleInteractions } from "./components/ArticleInteractions";
@@ -73,6 +74,7 @@ export const generateMetadata = async ({ params }: Params): Promise<Metadata> =>
   return {
     alternates: {
       canonical: `/entry/${slug}`,
+      types: { "application/rss+xml": feedUrl("ja") },
     },
     description,
     openGraph: {
