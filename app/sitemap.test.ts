@@ -53,6 +53,20 @@ describe("sitemap", () => {
     expect(urls).toContain("https://kano.codes/contact");
   });
 
+  test("英語のページも含まれ、日英の代替 URL を持つ", () => {
+    const result = sitemap();
+    const englishAbout = result.find(
+      (entry) => entry.url === "https://kano.codes/en/about",
+    );
+
+    expect(result.map((entry) => entry.url)).toContain("https://kano.codes/en");
+    expect(englishAbout?.alternates?.languages).toEqual({
+      en: "https://kano.codes/en/about",
+      ja: "https://kano.codes/about",
+      "x-default": "https://kano.codes/about",
+    });
+  });
+
   test("published かつ hasDetail の記事のみ含まれる", () => {
     const result = sitemap();
     const urls = result.map((entry) => entry.url);
