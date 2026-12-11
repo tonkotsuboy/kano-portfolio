@@ -42,6 +42,11 @@ export const ja = {
     lead: "登壇・執筆・企業研修・アドバイザーなど、お気軽にお問い合わせください。",
     title: "Contact",
   },
+  error: {
+    description: "ページの読み込み中にエラーが発生しました。もう一度お試しください。",
+    retry: "もう一度試す",
+    title: "問題が発生しました",
+  },
   footer: {
     copyright: "© 2026 Takeshi Kano. All rights reserved.",
     socialLabel: "ソーシャルリンク",
