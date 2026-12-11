@@ -1,19 +1,16 @@
 import { ContactPage } from "../../../features/pages/ContactPage/ContactPage";
 import { getDictionary } from "../../../i18n/dictionaries";
-import { localizedPath } from "../../../i18n/languages";
+import { pageMetadata } from "../../../i18n/metadata";
 
 import type { Metadata } from "next";
 import type { FC } from "react";
 
-const { contact } = getDictionary("en");
+const dictionary = getDictionary("en");
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: localizedPath("en", "/contact"),
-  },
-  description: contact.description,
-  title: contact.title,
-};
+export const metadata: Metadata = pageMetadata("en", "/contact", {
+  description: dictionary.contact.description,
+  title: `${dictionary.contact.title} - ${dictionary.site.title}`,
+});
 
 const Page: FC = () => <ContactPage lang="en" />;
 
