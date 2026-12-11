@@ -36,6 +36,14 @@ export const ja = {
     searchAreaLabel: "記事の検索とフィルター",
     searchLabel: "記事を検索",
     searchPlaceholder: "記事タイトル・タグで検索",
+    tagLabels: {
+      インタビュー: "インタビュー",
+      スライド: "スライド",
+      動画: "動画",
+      執筆記事: "執筆記事",
+      書籍: "書籍",
+      登壇: "登壇",
+    },
     title: "WORKS",
   },
   contact: {
@@ -44,6 +52,8 @@ export const ja = {
     lead: "登壇・執筆・企業研修・アドバイザーなど、お気軽にお問い合わせください。",
     title: "Contact",
   },
+  /** 記事・登壇の中身が日本語であることを示す印。英語版の一覧で使う */
+  contentLanguage: "日本語",
   error: {
     description: "ページの読み込み中にエラーが発生しました。もう一度お試しください。",
     retry: "もう一度試す",

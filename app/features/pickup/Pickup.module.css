@@ -122,13 +122,24 @@
 
 /* Row 2: Date */
 .date {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   align-self: start;
   padding: 0 18px;
   color: var(--liquid-primary-accessible);
+  column-gap: var(--space-xs);
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+
+.contentLanguage {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-tertiary);
+  font-weight: 400;
+  gap: var(--space-3xs);
 }
 
 /* Row 3: Title */

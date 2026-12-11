@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Search } from "lucide-react";
+import { Languages, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -19,6 +19,8 @@ import type { Post } from "@/.velite";
 import type { FC } from "react";
 
 type Props = {
+  /** リンク先が日本語であることを示す印。日本語のページでは渡さない */
+  contentLanguageLabel?: string | undefined;
   labels: Dictionary["articleGrid"];
   lang: Lang;
   posts: Post[];
@@ -28,6 +30,11 @@ const INITIAL_COUNT = 20;
 const LOAD_MORE_COUNT = 20;
 const MONTH_LABELS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"] as const;
 
+/** 種別やタグは日本語の値のまま持ち、表示だけ辞書で言語に合わせる */
+function tagLabel(tagLabels: Dictionary["articleGrid"]["tagLabels"], tag: string): string {
+  return (tagLabels as Record<string, string | undefined>)[tag] ?? tag;
+}
+
 function formatArticleDate(dateStr: string, lang: Lang): { day: string; full: string; month: string } {
   const zdt = Temporal.Instant.from(dateStr).toZonedDateTimeISO("Asia/Tokyo");
   const day = String(zdt.day).padStart(2, "0");
@@ -35,7 +42,9 @@ function formatArticleDate(dateStr: string, lang: Lang): { day: string; full: st
   return { day, full: formatDate(lang, dateStr), month };
 }
 
-export const ArticleGrid: FC<Props> = ({ labels, lang, posts }) => {
+export const ArticleGrid: FC<Props> = ({ contentLanguageLabel, labels, lang, posts }) => {
+  const { tagLabels } = labels;
+
   const [selectedTag, setSelectedTag] = useState<string>("all");
   const [keyword, setKeyword] = useState<string>("");
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_COUNT);
@@ -81,13 +90,13 @@ export const ArticleGrid: FC<Props> = ({ labels, lang, posts }) => {
     }
 
     return narrowed.filter((post) => {
-      const haystack = [post.title, post.medium, post.tags.join(" ")]
+      const haystack = [post.title, post.medium, tagLabel(tagLabels, post.medium), ...post.tags, ...post.tags.map((tag) => tagLabel(tagLabels, tag))]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [keyword, posts, selectedTag]);
+  }, [keyword, posts, selectedTag, tagLabels]);
 
   const visiblePosts: Post[] = filteredPosts.slice(0, visibleCount);
   const hasMore = visibleCount < filteredPosts.length;
@@ -163,7 +172,7 @@ export const ArticleGrid: FC<Props> = ({ labels, lang, posts }) => {
                     setSelectedTag(tag);
                   }}
                 >
-                  {tag}
+                  {tagLabel(tagLabels, tag)}
                 </button>
               ))}
             </div>
@@ -206,9 +215,15 @@ export const ArticleGrid: FC<Props> = ({ labels, lang, posts }) => {
                   <div className={styles.cardContent}>
                     <div className={styles.cardMeta}>
                       {category && (
-                        <span className={styles.category}>{category}</span>
+                        <span className={styles.category}>{tagLabel(tagLabels, category)}</span>
                       )}
                       <span className={styles.dateMobile}>{full}</span>
+                      {contentLanguageLabel !== undefined && (
+                        <span className={styles.contentLanguage}>
+                          <Languages aria-hidden size={12} />
+                          {contentLanguageLabel}
+                        </span>
+                      )}
                     </div>
                     <h2 className={clsx(styles.cardTitle, hoverStyles.title)}>{post.title}</h2>
                   </div>

@@ -247,8 +247,9 @@
 
 .cardMeta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-xs);
+  gap: var(--space-3xs) var(--space-xs);
 }
 
 .category {
@@ -266,6 +267,15 @@
 .dateMobile {
   color: var(--text-tertiary);
   font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.contentLanguage {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  gap: var(--space-3xs);
 }
 
 .cardTitle {

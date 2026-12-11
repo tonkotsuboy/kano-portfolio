@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Languages } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -14,13 +14,14 @@ import type { Lang } from "../../i18n/dictionaries";
 import type { FC, ReactNode } from "react";
 
 type CardProps = {
+  contentLanguageLabel: string | undefined;
   ctaLabel: string;
   dateLabel: string;
   item: PickupItem;
   priority?: boolean;
 }
 
-const PickupCard: FC<CardProps> = ({ ctaLabel, dateLabel, item, priority = false }) => {
+const PickupCard: FC<CardProps> = ({ contentLanguageLabel, ctaLabel, dateLabel, item, priority = false }) => {
   const hasThumbnail = item.thumbnail.length > 0;
   const className = clsx(styles.card, hoverStyles.card);
 
@@ -42,10 +43,16 @@ const PickupCard: FC<CardProps> = ({ ctaLabel, dateLabel, item, priority = false
         )}
       </div>
 
-      {/* Row 2: Date chip */}
-      <time className={styles.date} dateTime={item.date}>
-        {dateLabel}
-      </time>
+      {/* Row 2: Date chip（英語版ではリンク先が日本語であることも添える） */}
+      <div className={styles.date}>
+        <time dateTime={item.date}>{dateLabel}</time>
+        {contentLanguageLabel !== undefined && (
+          <span className={styles.contentLanguage}>
+            <Languages aria-hidden size={12} />
+            {contentLanguageLabel}
+          </span>
+        )}
+      </div>
 
       {/* Row 3: Title */}
       <h3 className={clsx(styles.title, hoverStyles.title)}>{item.title}</h3>
@@ -77,6 +84,8 @@ const PickupCard: FC<CardProps> = ({ ctaLabel, dateLabel, item, priority = false
 };
 
 type Props = {
+  /** リンク先が日本語であることを示す印。日本語のページでは渡さない */
+  contentLanguageLabel?: string | undefined;
   eyebrow: string;
   headingId: string;
   items: PickupItem[];
@@ -86,7 +95,7 @@ type Props = {
   title: string;
 }
 
-export const Pickup: FC<Props> = ({ eyebrow, headingId, items, lang, priority = false, title }) => {
+export const Pickup: FC<Props> = ({ contentLanguageLabel, eyebrow, headingId, items, lang, priority = false, title }) => {
   if (items.length === 0) {
     return null;
   }
@@ -108,6 +117,7 @@ export const Pickup: FC<Props> = ({ eyebrow, headingId, items, lang, priority = 
           {items.map((item, index) => (
             <PickupCard
               key={item.slug}
+              contentLanguageLabel={contentLanguageLabel}
               ctaLabel={dictionary.pickup.cta[item.cta]}
               dateLabel={formatDate(lang, item.date)}
               item={item}

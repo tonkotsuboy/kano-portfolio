@@ -36,6 +36,14 @@ export const en = {
     searchAreaLabel: "Search and filter works",
     searchLabel: "Search works",
     searchPlaceholder: "Search by title or tag",
+    tagLabels: {
+      インタビュー: "Interviews",
+      スライド: "Slides",
+      動画: "Videos",
+      執筆記事: "Articles",
+      書籍: "Books & magazines",
+      登壇: "Talks",
+    },
     title: "WORKS",
   },
   contact: {
@@ -44,6 +52,7 @@ export const en = {
     lead: "Feel free to reach out about speaking, writing, corporate training, or advisory work.",
     title: "Contact",
   },
+  contentLanguage: "Japanese",
   error: {
     description: "This page failed to load. Please try again.",
     retry: "Try again",
