@@ -37,6 +37,12 @@ export const localizedUrl = (lang: Lang, path: PagePath): string => {
   return localized === "/" ? SiteUrl : `${SiteUrl}${localized}`;
 };
 
+/** 言語ごとの RSS フィードのパス（例: "/en/feed.xml"） */
+export const feedPath = (lang: Lang): string => `${languages[lang].pathPrefix}/feed.xml`;
+
+/** 言語ごとの RSS フィードの絶対 URL */
+export const feedUrl = (lang: Lang): string => `${SiteUrl}${feedPath(lang)}`;
+
 /** 言語ごとの同じページの絶対 URL。hreflang の x-default は日本語に向ける */
 export const alternateUrls = (
   path: PagePath,
