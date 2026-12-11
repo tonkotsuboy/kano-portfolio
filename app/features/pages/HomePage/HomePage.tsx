@@ -49,7 +49,7 @@ export const HomePage: FC<HomePageProps> = ({ lang }) => {
           priority={upcomingItems.length === 0}
           title={dictionary.home.pickup.title}
         />
-        <ArticleGrid labels={dictionary.articleGrid} posts={publishedPosts} />
+        <ArticleGrid labels={dictionary.articleGrid} lang={lang} posts={publishedPosts} />
       </main>
       <Footer lang={lang} />
     </div>

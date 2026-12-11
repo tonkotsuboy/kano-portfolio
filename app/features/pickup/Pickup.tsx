@@ -2,9 +2,9 @@ import clsx from "clsx";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Temporal } from "temporal-polyfill-lite";
 
 import { getDictionary } from "../../i18n/dictionaries";
+import { formatDate } from "../../i18n/format";
 import hoverStyles from "../../styles/card-hover.module.css";
 
 import styles from "./Pickup.module.css";
@@ -13,24 +13,14 @@ import type { PickupItem } from "./PickupItem";
 import type { Lang } from "../../i18n/dictionaries";
 import type { FC, ReactNode } from "react";
 
-function formatDate(dateStr: string): string {
-  const zdt = Temporal.Instant.from(dateStr).toZonedDateTimeISO("Asia/Tokyo");
-  // 手組みの `${year}年${month}月${day}日` ではなく Intl に寄せる（ArticleGrid と同じ組み方）。
-  // ja-JP の month: "short" は手組みと同一出力（1 桁・2 桁とも実測で一致）。
-  return zdt.toLocaleString("ja-JP", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
-
 type CardProps = {
   ctaLabel: string;
+  dateLabel: string;
   item: PickupItem;
   priority?: boolean;
 }
 
-const PickupCard: FC<CardProps> = ({ ctaLabel, item, priority = false }) => {
+const PickupCard: FC<CardProps> = ({ ctaLabel, dateLabel, item, priority = false }) => {
   const hasThumbnail = item.thumbnail.length > 0;
   const className = clsx(styles.card, hoverStyles.card);
 
@@ -54,7 +44,7 @@ const PickupCard: FC<CardProps> = ({ ctaLabel, item, priority = false }) => {
 
       {/* Row 2: Date chip */}
       <time className={styles.date} dateTime={item.date}>
-        {formatDate(item.date)}
+        {dateLabel}
       </time>
 
       {/* Row 3: Title */}
@@ -119,6 +109,7 @@ export const Pickup: FC<Props> = ({ eyebrow, headingId, items, lang, priority = 
             <PickupCard
               key={item.slug}
               ctaLabel={dictionary.pickup.cta[item.cta]}
+              dateLabel={formatDate(lang, item.date)}
               item={item}
               priority={priority && index === 0}
             />

@@ -36,6 +36,7 @@ const generatePosts = (count: number): Post[] =>
 const meta = {
   args: {
     labels: getDictionary("ja").articleGrid,
+    lang: "ja",
   },
   component: ArticleGrid,
   parameters: {

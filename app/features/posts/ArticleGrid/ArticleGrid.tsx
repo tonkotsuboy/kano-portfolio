@@ -8,18 +8,19 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Temporal } from "temporal-polyfill-lite";
 
 import { SiteUrl } from "../../../constants";
-import { formatMessage } from "../../../i18n/format";
+import { formatCount, formatDate } from "../../../i18n/format";
 import { getThumbnailUrl, isLogoLikeThumbnail } from "../../../lib/thumbnail";
 import hoverStyles from "../../../styles/card-hover.module.css";
 
 import styles from "./ArticleGrid.module.css";
 
-import type { Dictionary } from "../../../i18n/dictionaries";
+import type { Dictionary, Lang } from "../../../i18n/dictionaries";
 import type { Post } from "@/.velite";
 import type { FC } from "react";
 
 type Props = {
   labels: Dictionary["articleGrid"];
+  lang: Lang;
   posts: Post[];
 }
 
@@ -27,19 +28,14 @@ const INITIAL_COUNT = 20;
 const LOAD_MORE_COUNT = 20;
 const MONTH_LABELS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"] as const;
 
-function formatArticleDate(dateStr: string): { day: string; full: string; month: string } {
+function formatArticleDate(dateStr: string, lang: Lang): { day: string; full: string; month: string } {
   const zdt = Temporal.Instant.from(dateStr).toZonedDateTimeISO("Asia/Tokyo");
   const day = String(zdt.day).padStart(2, "0");
   const month = MONTH_LABELS[zdt.month - 1] ?? "";
-  const full = zdt.toLocaleString("ja-JP", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-  return { day, full, month };
+  return { day, full: formatDate(lang, dateStr), month };
 }
 
-export const ArticleGrid: FC<Props> = ({ labels, posts }) => {
+export const ArticleGrid: FC<Props> = ({ labels, lang, posts }) => {
   const [selectedTag, setSelectedTag] = useState<string>("all");
   const [keyword, setKeyword] = useState<string>("");
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_COUNT);
@@ -179,7 +175,7 @@ export const ArticleGrid: FC<Props> = ({ labels, posts }) => {
           <ul className={styles.list} role="list">
             {visiblePosts.map((post: Post) => {
               const { href, isExternal } = resolveLink(post);
-              const { day, full, month } = formatArticleDate(post.date);
+              const { day, full, month } = formatArticleDate(post.date, lang);
               const thumbnailUrl = getThumbnailUrl(post.thumbnail, href, SiteUrl);
               const isLogoLike = isLogoLikeThumbnail(post.thumbnail, href, SiteUrl);
               const category = post.medium || (post.tags[0] ?? "");
@@ -287,7 +283,7 @@ export const ArticleGrid: FC<Props> = ({ labels, posts }) => {
         )}
 
         <div className={styles.resultCount}>
-          {formatMessage(labels.resultCount, { count: filteredPosts.length })}
+          {formatCount(lang, labels.resultCount, filteredPosts.length)}
         </div>
       </div>
     </section>

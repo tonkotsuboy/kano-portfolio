@@ -2,28 +2,31 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { getDictionary } from "../../../i18n/dictionaries";
+import { localizedPath } from "../../../i18n/languages";
 import { ThemeToggle } from "../../theme/ThemeToggle/ThemeToggle";
 
 import styles from "./Header.module.css";
 import { NavLink } from "./NavLink";
 
 import type { Dictionary, Lang } from "../../../i18n/dictionaries";
+import type { PagePath } from "../../../i18n/languages";
 import type { FC } from "react";
 
 type NavLinkItem = {
-  href: string;
   key: keyof Dictionary["header"]["nav"];
+  path: PagePath;
 }
 
 type HeaderProps = {
-  currentPath: string;
+  /** 表示中のページ。言語の接頭辞を付けない形で渡す。該当がなければ "" */
+  currentPath: "" | PagePath;
   lang: Lang;
 }
 
 const navLinks: NavLinkItem[] = [
-  { href: "/", key: "works" },
-  { href: "/about", key: "about" },
-  { href: "/contact", key: "contact" },
+  { key: "works", path: "/" },
+  { key: "about", path: "/about" },
+  { key: "contact", path: "/contact" },
 ];
 
 export const Header: FC<HeaderProps> = ({ currentPath, lang }) => {
@@ -33,7 +36,7 @@ export const Header: FC<HeaderProps> = ({ currentPath, lang }) => {
     <header className={styles.header}>
       <div className={styles.headerInner}>
         {/* Logo */}
-        <Link href="/" className={styles.logo}>
+        <Link href={localizedPath(lang, "/")} className={styles.logo}>
           <div className={styles.avatar}>
             <Image
               src="/avatar.png"
@@ -50,9 +53,9 @@ export const Header: FC<HeaderProps> = ({ currentPath, lang }) => {
         <nav className={styles.nav} aria-label={dictionary.header.navLabel}>
           {navLinks.map((link: NavLinkItem) => (
             <NavLink
-              key={link.href}
-              href={link.href}
-              isActive={currentPath === link.href}
+              key={link.path}
+              href={localizedPath(lang, link.path)}
+              isActive={currentPath === link.path}
               label={dictionary.header.nav[link.key]}
             />
           ))}

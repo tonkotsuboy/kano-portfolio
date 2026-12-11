@@ -27,7 +27,10 @@ export const ja = {
     clearSearch: "検索をクリア",
     empty: "記事が見つかりませんでした。",
     filterLabel: "記事フィルター",
-    resultCount: "{count} 件",
+    resultCount: {
+      one: "{count} 件",
+      other: "{count} 件",
+    },
     searchAreaLabel: "記事の検索とフィルター",
     searchLabel: "記事を検索",
     searchPlaceholder: "記事タイトル・タグで検索",
