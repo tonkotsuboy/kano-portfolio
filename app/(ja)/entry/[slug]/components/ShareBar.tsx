@@ -4,7 +4,7 @@ import { Check, Copy, Share2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { siBluesky, siHatenabookmark, siReddit, siX } from "simple-icons";
 
-import { SimpleIcon } from "../../../components/ui/icons/SimpleIcon";
+import { SimpleIcon } from "../../../../components/ui/icons/SimpleIcon";
 import {
   buildBlueskyShareUrl,
   buildHatenaShareUrl,

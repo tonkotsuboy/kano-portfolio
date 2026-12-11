@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 
+import { Header } from "../features/layout/Header/Header";
+
 import styles from "./error.module.css";
-import { Header } from "./features/layout/Header/Header";
 
 type ErrorPageProps = {
   error: Error & { digest?: string };

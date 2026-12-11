@@ -5,6 +5,7 @@ const nextConfig = {
   staticPageGenerationTimeout: 240,
   experimental: {
     agentUpgrade: "security",
+    globalNotFound: true,
   },
   async headers() {
     return [

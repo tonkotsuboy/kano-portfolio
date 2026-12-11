@@ -5,8 +5,8 @@ import {
   SiteUrl,
   TwitterId,
   WithSiteTitle,
-} from "./constants";
-import { RootDocument } from "./features/layout/RootDocument/RootDocument";
+} from "../constants";
+import { RootDocument } from "../features/layout/RootDocument/RootDocument";
 
 import type { Metadata, Viewport } from "next";
 import type { JSX } from "react";
