@@ -1,8 +1,9 @@
-import HomePage from "./page";
+import { HomePage } from "./HomePage";
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const meta = {
+  args: { lang: "ja" },
   component: HomePage,
   parameters: { layout: "fullscreen" },
   title: "Pages/Home",

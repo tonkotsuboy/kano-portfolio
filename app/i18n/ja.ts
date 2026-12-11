@@ -24,6 +24,18 @@ export const ja = {
     },
     navLabel: "メインナビゲーション",
   },
+  home: {
+    heading: "鹿野壮のポートフォリオ - WORKS",
+    pickup: {
+      eyebrow: "Pickup",
+      title: "ピックアップ",
+    },
+    title: "鹿野壮 - CSS・TypeScript・Claude Codeが得意なエンジニア",
+    upcoming: {
+      eyebrow: "Upcoming",
+      title: "登壇予定",
+    },
+  },
   pickup: {
     cta: {
       apply: "参加申し込み",
