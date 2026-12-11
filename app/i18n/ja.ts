@@ -33,6 +33,12 @@ export const ja = {
     searchPlaceholder: "記事タイトル・タグで検索",
     title: "WORKS",
   },
+  contact: {
+    description:
+      "鹿野壮へのお問い合わせ。登壇・執筆・企業研修・アドバイザーなど、メール・X・LinkedInからお気軽にご連絡ください。",
+    lead: "登壇・執筆・企業研修・アドバイザーなど、お気軽にお問い合わせください。",
+    title: "Contact",
+  },
   footer: {
     copyright: "© 2026 Takeshi Kano. All rights reserved.",
     socialLabel: "ソーシャルリンク",

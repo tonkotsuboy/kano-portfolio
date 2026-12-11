@@ -1,8 +1,9 @@
-import ContactPage from "./page";
+import { ContactPage } from "./ContactPage";
 
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const meta = {
+  args: { lang: "ja" },
   component: ContactPage,
   parameters: { layout: "fullscreen" },
   title: "Pages/Contact",
