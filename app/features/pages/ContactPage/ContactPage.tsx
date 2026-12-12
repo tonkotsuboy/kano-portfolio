@@ -3,37 +3,16 @@ import { ChevronRight, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 import { siX } from "simple-icons";
 
-import { SimpleIcon } from "../components/ui/icons/SimpleIcon";
-import { ogImageUrl, WithSiteTitle } from "../constants";
-import { Footer } from "../features/layout/Footer/Footer";
-import { Header } from "../features/layout/Header/Header";
-import hoverStyles from "../styles/card-hover.module.css";
+import { SimpleIcon } from "../../../components/ui/icons/SimpleIcon";
+import { getDictionary } from "../../../i18n/dictionaries";
+import hoverStyles from "../../../styles/card-hover.module.css";
+import { Footer } from "../../layout/Footer/Footer";
+import { Header } from "../../layout/Header/Header";
 
-import styles from "./page.module.css";
+import styles from "./ContactPage.module.css";
 
-import type { Metadata, NextPage } from "next";
-
-const contactDescription = "鹿野壮へのお問い合わせ。登壇・執筆・企業研修・アドバイザーなど、メール・X・LinkedInからお気軽にご連絡ください。";
-
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/contact",
-  },
-  description: contactDescription,
-  openGraph: {
-    description: contactDescription,
-    images: [{ alt: WithSiteTitle, height: 630, url: ogImageUrl, width: 1200 }],
-    title: `Contact${WithSiteTitle}`,
-    type: "website",
-  },
-  // title.template の二重適用を absolute で防ぐ（og/twitter は template 対象外なので連結のまま）
-  title: { absolute: `Contact${WithSiteTitle}` },
-  twitter: {
-    description: contactDescription,
-    images: [ogImageUrl],
-    title: `Contact${WithSiteTitle}`,
-  },
-};
+import type { Lang } from "../../../i18n/dictionaries";
+import type { FC } from "react";
 
 const contacts = [
   {
@@ -59,17 +38,21 @@ const contacts = [
   },
 ];
 
-const ContactPage: NextPage = () => {
+type ContactPageProps = {
+  lang: Lang;
+};
+
+export const ContactPage: FC<ContactPageProps> = ({ lang }) => {
+  const dictionary = getDictionary(lang);
+
   return (
     <div className={styles.shell}>
-      <Header currentPath="/contact" />
+      <Header currentPath="/contact" lang={lang} />
       <main id="main-content" tabIndex={-1} className={styles.main}>
         <div className={styles.page}>
           <div className={styles.hero}>
-            <h1 className={styles.title}>Contact</h1>
-            <p className={styles.description}>
-              登壇・執筆・企業研修・アドバイザーなど、お気軽にお問い合わせください。
-            </p>
+            <h1 className={styles.title}>{dictionary.contact.title}</h1>
+            <p className={styles.description}>{dictionary.contact.lead}</p>
           </div>
 
           <div className={styles.links}>
@@ -95,9 +78,7 @@ const ContactPage: NextPage = () => {
           </div>
         </div>
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </div>
   );
 };
-
-export default ContactPage;

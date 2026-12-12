@@ -1,5 +1,6 @@
 ---
 title: "CSSの最新トレンド Ver.2025"
+titleEn: "The latest CSS trends, 2025 edition"
 slug: "slide_css_trend_2025"
 date: "2025-06-10T00:00+09:00"
 published: true

@@ -1,5 +1,6 @@
 ---
 title: "ガベージコレクションはこうすれば理解できる"
+titleEn: "Garbage collection, explained so it finally makes sense"
 slug: "garbage"
 date: "2015-02-18T00:00+09:00"
 published: true

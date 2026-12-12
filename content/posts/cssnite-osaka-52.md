@@ -1,5 +1,6 @@
 ---
 title: "現場で働くコーダーのためのCSS Grid + モダンコーディング"
+titleEn: "CSS Grid and modern coding for working coders"
 slug: "cssnite-osaka-52"
 date: "2019-09-07T00:00+09:00"
 published: true

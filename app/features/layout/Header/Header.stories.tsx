@@ -3,6 +3,9 @@ import { Header } from "./Header";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const meta = {
+  args: {
+    lang: "ja",
+  },
   component: Header,
   parameters: {
     layout: "fullscreen",
@@ -29,5 +32,12 @@ export const AboutActive: Story = {
 export const ContactActive: Story = {
   args: {
     currentPath: "/contact",
+  },
+};
+
+export const EnglishAboutActive: Story = {
+  args: {
+    currentPath: "/about",
+    lang: "en",
   },
 };

@@ -1,5 +1,6 @@
 ---
 title: "CSS Subgridが遂に全ブラウザ対応。新時代のグリッドデザインを学ぼう"
+titleEn: "CSS Subgrid finally works in every browser: learn grid design for a new era"
 slug: "slide_css_subgrid"
 date: "2023-09-27T00:00+09:00"
 published: true

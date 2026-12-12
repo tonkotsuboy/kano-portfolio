@@ -5,9 +5,10 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Temporal } from "temporal-polyfill-lite";
 
-import { ogImageUrl, SiteUrl, WithSiteTitle } from "../../constants";
-import { Footer } from "../../features/layout/Footer/Footer";
-import { Header } from "../../features/layout/Header/Header";
+import { ogImageUrl, SiteUrl, WithSiteTitle } from "../../../constants";
+import { Footer } from "../../../features/layout/Footer/Footer";
+import { Header } from "../../../features/layout/Header/Header";
+import { feedUrl } from "../../../i18n/languages";
 import { metadata } from "../../layout";
 
 import { ArticleInteractions } from "./components/ArticleInteractions";
@@ -73,6 +74,7 @@ export const generateMetadata = async ({ params }: Params): Promise<Metadata> =>
   return {
     alternates: {
       canonical: `/entry/${slug}`,
+      types: { "application/rss+xml": feedUrl("ja") },
     },
     description,
     openGraph: {
@@ -111,7 +113,7 @@ const Page = async ({ params }: Params) => {
 
   return (
     <>
-      <Header currentPath="/" />
+      <Header currentPath="/" lang="ja" />
       <main id="main-content" tabIndex={-1} className={styles.surface}>
         <div className={styles.progress} aria-hidden="true" />
         <article className={styles.article}>
@@ -163,7 +165,7 @@ const Page = async ({ params }: Params) => {
           </div>
         </article>
       </main>
-      <Footer />
+      <Footer lang="ja" />
     </>
   );
 };

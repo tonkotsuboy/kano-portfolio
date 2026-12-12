@@ -1,5 +1,6 @@
 ---
 title: "DIST.38「CSSな夜」"
+titleEn: "DIST.38: 'A CSS night'"
 slug: "dist38"
 date: "2022-12-09T00:00+09:00"
 published: true

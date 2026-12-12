@@ -1,5 +1,6 @@
 ---
 title: "Findy「鹿野さんに聞く！CSSの最新トレンド Ver.2025」に登壇"
+titleEn: "Speaking at Findy: 'Ask Kano: the latest CSS trends, 2025 edition'"
 slug: "findy_css_2025"
 date: "2025-06-10T00:00+09:00"
 published: true

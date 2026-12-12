@@ -1,5 +1,6 @@
 ---
 title: "WebStormでJavaScriptとTypeScriptの作業をサボり尽くすテクニック集"
+titleEn: "Tricks for automating your JavaScript and TypeScript work in WebStorm"
 slug: "slide_webstorm"
 date: "2020-07-29T00:00+09:00"
 published: true

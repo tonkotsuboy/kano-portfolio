@@ -1,5 +1,6 @@
 ---
 title: "日経ソフトウエア 2022年7月号「表現力をアップするWebコーディング術」"
+titleEn: "Nikkei Software, July 2022: 'Web coding techniques for richer expression'"
 slug: "css_nikkei_202207"
 date: "2022-05-24T00:00+09:00"
 published: true

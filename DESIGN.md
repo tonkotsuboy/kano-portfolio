@@ -36,7 +36,7 @@
 | `--liquid-primary-vibrant` | `oklch(0.815 0.173 84)` | リンクホバー・アクセント強調（背景色として使用） |
 | `--liquid-primary-accessible` | Light: `oklch(0.407 0.087 64)` / Dark: `oklch(0.645 0.139 71)` | **前景テキスト専用**（WCAG AA 準拠: ライト 6.06:1 ✅） |
 | `--text-on-yellow` | `oklch(0.152 0.018 79)` | 黄色背景上のテキスト（ボタン・アクティブタグ等。10.75:1 ✅） |
-| `--liquid-accent` | `oklch(0.65 0.227 17)` | エラー画面等のアクセント赤（`app/error.module.css` で使用中） |
+| `--liquid-accent` | `oklch(0.65 0.227 17)` | エラー画面等のアクセント赤（`app/features/pages/ErrorPage/ErrorPage.module.css` で使用中） |
 
 ### Neutrals
 

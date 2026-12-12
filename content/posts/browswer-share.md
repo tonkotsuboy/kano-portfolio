@@ -1,5 +1,6 @@
 ---
 title: "ブラウザのシェアを調べる時のお勧めサイトまとめ"
+titleEn: "The best sites for checking browser market share"
 slug: "browswer-share"
 date: "2015-07-11T00:00+09:00"
 published: true

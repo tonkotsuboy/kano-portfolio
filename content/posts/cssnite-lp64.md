@@ -1,5 +1,6 @@
 ---
 title: "CSS Nite LP64「デザイナーとコーダーをつなぐ、Adobe XDを用いたモダンなウェブ制作」"
+titleEn: "CSS Nite LP64: 'Modern web production with Adobe XD, connecting designers and coders'"
 slug: "cssnite-lp64"
 date: "2019-10-19T00:00+09:00"
 published: true

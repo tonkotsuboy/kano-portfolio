@@ -1,5 +1,6 @@
 ---
 title: "Coder's High 2022"
+titleEn: "Coder's High 2022"
 slug: "cordershigh_2022"
 date: "2022-11-25T00:00+09:00"
 published: true

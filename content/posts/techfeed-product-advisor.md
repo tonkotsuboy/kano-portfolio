@@ -1,5 +1,6 @@
 ---
 title: "TechFeedのプロダクトアドバイザーになりました"
+titleEn: "I've become a product advisor for TechFeed"
 slug: "techfeed-product-advisor"
 date: "2024-10-24T11:00:03+09:00"
 published: true

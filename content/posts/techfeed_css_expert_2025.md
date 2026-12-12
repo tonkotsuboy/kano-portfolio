@@ -1,5 +1,6 @@
 ---
 title: "TechFeed「CSSエキスパートへの道しるべ」インタビュー"
+titleEn: "TechFeed interview: 'A guide to becoming a CSS expert'"
 slug: "techfeed_css_expert_2025"
 date: "2025-07-20T00:00+09:00"
 published: true

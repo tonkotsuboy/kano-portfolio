@@ -1,5 +1,6 @@
 ---
 title: "Salesforce「Slackで育てるチーム力！人気インフルエンサーのユニークチャンネルを大公開」に寄稿"
+titleEn: "Guest post for Salesforce: 'Building team strength with Slack: popular influencers share their unique channels'"
 slug: "salesforce-slack-2025"
 date: "2025-12-01T00:00+09:00"
 published: true

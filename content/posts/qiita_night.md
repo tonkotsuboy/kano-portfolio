@@ -1,5 +1,6 @@
 ---
 title: "「Qiita Night～フロントエンド～」に登壇しました"
+titleEn: "Speaking at Qiita Night: Frontend"
 slug: "qiita_night"
 date: "2022-10-21T00:00+09:00"
 published: true

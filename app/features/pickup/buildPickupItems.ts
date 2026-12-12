@@ -23,7 +23,7 @@ const TRAILING_PINNED_POST_SLUG = "ts-code-recipe";
 function postToItem(post: Post): PickupItem {
   const external = post.permalink.startsWith("http");
   return {
-    ctaLabel: external ? "記事を読む" : "詳しく見る",
+    cta: external ? "read" : "details",
     date: post.date,
     external,
     href: post.permalink,
@@ -36,7 +36,7 @@ function postToItem(post: Post): PickupItem {
 
 function talkToItem(talk: Talk): PickupItem {
   return {
-    ctaLabel: "参加申し込み",
+    cta: "apply",
     date: talk.date,
     external: true,
     href: talk.registerUrl,

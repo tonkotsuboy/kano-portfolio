@@ -1,5 +1,6 @@
 ---
 title: "DIST.13 「横並びだけじゃない！ 知って得するFlexboxの便利機能」"
+titleEn: "DIST.13: 'More than side-by-side: handy Flexbox features worth knowing'"
 slug: "dist13"
 date: "2016-12-02T00:00+09:00"
 published: true

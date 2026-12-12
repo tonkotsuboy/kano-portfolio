@@ -1,5 +1,6 @@
 ---
 title: "CSS Nite in Osaka, vol.59に登壇しました"
+titleEn: "Speaking at CSS Nite in Osaka, vol.59"
 slug: "cssnite_osaka"
 date: "2023-06-10T00:00+09:00"
 published: true

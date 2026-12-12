@@ -1,5 +1,6 @@
 ---
 title: "Findy「Claude Codeをさらに加速させる私の推しツール」に登壇"
+titleEn: "Speaking at Findy: 'My favorite tools for speeding up Claude Code even more'"
 slug: "findy_claude_code_oshi_2026"
 date: "2026-03-11T00:00+09:00"
 published: true

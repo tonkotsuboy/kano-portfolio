@@ -1,5 +1,6 @@
 ---
 title: "TechFeed Experts Night#1 〜 Web標準 / CSS / Webアクセシビリティを語ろう"
+titleEn: "TechFeed Experts Night #1: web standards, CSS and web accessibility"
 slug: "techfeed_experts_night_1"
 date: "2022-07-27T00:00+09:00"
 published: true

@@ -1,5 +1,6 @@
 ---
 title: "技術評論社『JavaScript/TypeScript実力強化書』が発売"
+titleEn: "My book JavaScript & TypeScript Skill-Up Guide (Gijutsu-Hyoron) is out"
 slug: "js-ts-jitsuryoku-2025"
 date: "2025-09-01T00:00+09:00"
 published: true

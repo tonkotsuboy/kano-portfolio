@@ -1,5 +1,6 @@
 ---
 title: "TechFeed Advance「CSSの最新動向を、鹿野壮さんに聞いてきた！」"
+titleEn: "TechFeed Advance: 'We asked Takeshi Kano about the latest in CSS'"
 slug: "techfeed_interview"
 date: "2024-06-17T00:00+09:00"
 published: true

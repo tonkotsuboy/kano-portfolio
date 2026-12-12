@@ -1,5 +1,6 @@
 ---
 title: "鹿野さんに聞く！AIは速いのに、人間が遅い？Claude Codeをさらに加速させる私の推しツール"
+titleEn: "Ask Kano: AI is fast, so why are humans slow? My favorite tools for speeding up Claude Code even more"
 slug: "findy_claude_code_oshi_video_2026"
 date: "2026-03-11T00:00+09:00"
 published: true

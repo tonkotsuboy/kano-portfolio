@@ -1,5 +1,6 @@
 ---
 title: "「脱IE時代のイマドキCSS 2023」に登壇しました "
+titleEn: "Speaking at 'Modern CSS for the post-IE era 2023'"
 slug: "cssnite_moderncss_2023-07-28"
 date: "2023-07-28T00:00+09:00"
 published: true

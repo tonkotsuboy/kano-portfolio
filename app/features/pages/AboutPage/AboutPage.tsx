@@ -4,37 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { siGithub, siQiita, siX, siZenn } from "simple-icons";
 
-import { SimpleIcon } from "../components/ui/icons/SimpleIcon";
-import { ogImageUrl, WithSiteTitle } from "../constants";
-import { Footer } from "../features/layout/Footer/Footer";
-import { Header } from "../features/layout/Header/Header";
-import hoverStyles from "../styles/card-hover.module.css";
+import { SimpleIcon } from "../../../components/ui/icons/SimpleIcon";
+import { getDictionary } from "../../../i18n/dictionaries";
+import hoverStyles from "../../../styles/card-hover.module.css";
+import { Footer } from "../../layout/Footer/Footer";
+import { Header } from "../../layout/Header/Header";
 
-import styles from "./page.module.css";
+import styles from "./AboutPage.module.css";
 
-import type { Metadata, NextPage } from "next";
-
-const aboutDescription = "鹿野壮（Takeshi Kano）のプロフィール。TypeScript・CSSを軸にプロダクト開発と執筆・登壇を行うStaff Product Engineer。著書・登壇・インタビュー情報を掲載。";
-
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/about",
-  },
-  description: aboutDescription,
-  openGraph: {
-    description: aboutDescription,
-    images: [{ alt: WithSiteTitle, height: 630, url: ogImageUrl, width: 1200 }],
-    title: `自己紹介${WithSiteTitle}`,
-    type: "website",
-  },
-  // title.template の二重適用を absolute で防ぐ（og/twitter は template 対象外なので連結のまま）
-  title: { absolute: `自己紹介${WithSiteTitle}` },
-  twitter: {
-    description: aboutDescription,
-    images: [ogImageUrl],
-    title: `自己紹介${WithSiteTitle}`,
-  },
-};
+import type { Lang } from "../../../i18n/dictionaries";
+import type { FC } from "react";
 
 const socialLinks = [
   { href: "https://x.com/tonkotsuboy_com", iconPath: siX.path, label: "X" },
@@ -127,22 +106,28 @@ const interviews = [
   },
 ];
 
-const AboutPage: NextPage = () => {
+type AboutPageProps = {
+  lang: Lang;
+};
+
+export const AboutPage: FC<AboutPageProps> = ({ lang }) => {
+  const dictionary = getDictionary(lang);
+
   return (
     <div className={styles.shell}>
-      <Header currentPath="/about" />
+      <Header currentPath="/about" lang={lang} />
       <main id="main-content" tabIndex={-1} className={styles.main}>
         <div className={styles.page}>
           {/* Profile Hero */}
           <div className={styles.profileHero}>
-            <h1 className={styles.name}>鹿野 壮（たけし）</h1>
+            <h1 className={styles.name}>{dictionary.about.name}</h1>
             <p className={styles.role}>Staff Product Engineer</p>
             <div className={styles.photoGrid}>
               <div className={styles.photoGridTop}>
                 <div className={styles.photoCell}>
                   <Image
                     src="/images/about/speaking.jpg"
-                    alt="登壇中の鹿野 壮"
+                    alt={dictionary.about.photoAlts.speaking}
                     fill
                     sizes="(max-width: 768px) 60vw, 384px"
                     className={styles.photo}
@@ -152,7 +137,7 @@ const AboutPage: NextPage = () => {
                 <div className={styles.photoCell}>
                   <Image
                     src="/images/about/streaming.jpg"
-                    alt="朝までマークアップに出演中の鹿野 壮"
+                    alt={dictionary.about.photoAlts.streaming}
                     fill
                     sizes="(max-width: 768px) 40vw, 256px"
                     className={styles.photo}
@@ -164,7 +149,7 @@ const AboutPage: NextPage = () => {
                 <div className={styles.photoCell}>
                   <Image
                     src="/profile.jpg"
-                    alt="鹿野 壮の顔写真"
+                    alt={dictionary.about.photoAlts.profile}
                     fill
                     sizes="(max-width: 768px) 25vw, 160px"
                     className={styles.photo}
@@ -174,7 +159,7 @@ const AboutPage: NextPage = () => {
                 <div className={styles.photoCell}>
                   <Image
                     src="/images/about/lecture-hall.jpg"
-                    alt="大規模勉強会で登壇中の様子"
+                    alt={dictionary.about.photoAlts.lectureHall}
                     fill
                     sizes="(max-width: 768px) 25vw, 160px"
                     className={styles.photo}
@@ -183,7 +168,7 @@ const AboutPage: NextPage = () => {
                 <div className={styles.photoCell}>
                   <Image
                     src="/images/about/cssnite-osaka.jpg"
-                    alt="CSS Nite in Osaka vol.59 集合写真"
+                    alt={dictionary.about.photoAlts.cssniteOsaka}
                     fill
                     sizes="(max-width: 768px) 25vw, 160px"
                     className={styles.photo}
@@ -192,7 +177,7 @@ const AboutPage: NextPage = () => {
                 <div className={styles.photoCell}>
                   <Image
                     src="/images/about/full-throttle.jpg"
-                    alt="Full Throttle but Safe イベントでの鹿野 壮"
+                    alt={dictionary.about.photoAlts.fullThrottle}
                     fill
                     sizes="(max-width: 768px) 25vw, 160px"
                     className={styles.photo}
@@ -237,31 +222,19 @@ const AboutPage: NextPage = () => {
 
           {/* Bio */}
           <section className={styles.section}>
-            <h2 className={styles.sectionLabel}>鹿野 壮（かのたけし）とは</h2>
+            <h2 className={styles.sectionLabel}>{dictionary.about.bioHeading}</h2>
             <div className={styles.bioCard}>
-              <p className={styles.bioText}>
-                Ubie株式会社のStaff Product
-                Engineer。福岡県出身、現在は東京都日本橋を拠点に活動している。
-              </p>
-              <p className={styles.bioText}>
-                九州大学芸術工学部音響設計学科を卒業後、ウェブ制作会社にてテックリードを務め、前職マネーフォワードでは開発部の副部長兼フロントエンドチームリーダーを担う。現在はUbie株式会社にて、フロントエンド開発、バックエンド開発、モバイルアプリ開発ド問わずフルスタックにプロダクト開発をしている。
-              </p>
-              <p className={styles.bioText}>
-                とくにTypeScript・CSSを軸としたWebプラットフォーム技術を好み、暇さえあればコードを書いている。近年はAIエージェントを中心とした開発をしており、2025年5月にはClaude
-                Codeにタスクを丸投げするおじさんへと転生。
-              </p>
-              <p className={styles.bioText}>
-                著書に『TypeScriptコードレシピ集』『JavaScript &
-                TypeScript実力強化書』『JavaScriptコードレシピ集』（いずれも技術評論社）。これまでの登壇は50回を超え、CSS
-                Niteベストセッションを受賞。単独でのイベントでは最大1,200名を集客。TechFeed
-                Proプロダクトアドバイザー・公認エキスパートも務める。
-              </p>
+              {dictionary.about.bio.map((paragraph) => (
+                <p key={paragraph} className={styles.bioText}>
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </section>
 
           {/* 著書 */}
           <section className={styles.section}>
-            <h2 className={styles.sectionLabel}>著書</h2>
+            <h2 className={styles.sectionLabel}>{dictionary.about.publicationsHeading}</h2>
             <div className={styles.publicationsList}>
               {publications.map((item) => (
                 <Link
@@ -295,7 +268,7 @@ const AboutPage: NextPage = () => {
 
           {/* インタビュー */}
           <section className={styles.section}>
-            <h2 className={styles.sectionLabel}>インタビュー</h2>
+            <h2 className={styles.sectionLabel}>{dictionary.about.interviewsHeading}</h2>
             <ul className={styles.timelineList}>
               {interviews.map((item) => (
                 <li key={item.title}>
@@ -321,9 +294,7 @@ const AboutPage: NextPage = () => {
           </section>
         </div>
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </div>
   );
 };
-
-export default AboutPage;

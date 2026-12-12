@@ -1,5 +1,6 @@
 ---
 title: "CSS Nite After Dark 2019 「ハンズオンで学ぶCSS Grid」"
+titleEn: "CSS Nite After Dark 2019: 'Hands-on CSS Grid'"
 slug: "cssnite-af-2019"
 date: "2019-02-04T00:00+09:00"
 published: true

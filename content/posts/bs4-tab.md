@@ -1,5 +1,6 @@
 ---
 title: "5分で導入できるBootstrap 4 超入門 〜タブの作り方〜"
+titleEn: "Bootstrap 4 in 5 minutes: building tabs"
 slug: "bs4-tab"
 date: "2016-04-07T00:00+09:00"
 published: true

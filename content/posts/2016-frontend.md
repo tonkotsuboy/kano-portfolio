@@ -1,5 +1,6 @@
 ---
 title: "2016年反響が大きかったフロントエンド技術記事まとめ"
+titleEn: "The most popular frontend articles of 2016"
 slug: "2016-frontend"
 date: "2016-12-07T00:00+09:00"
 published: true

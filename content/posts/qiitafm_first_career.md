@@ -1,5 +1,6 @@
 ---
 title: "鹿野さんのファーストキャリアはエンジニアではなかった - QiitaFM"
+titleEn: "Kano's first career wasn't engineering - QiitaFM"
 slug: "qiitafm_first_career"
 date: "2025-01-14T00:00+09:00"
 published: true

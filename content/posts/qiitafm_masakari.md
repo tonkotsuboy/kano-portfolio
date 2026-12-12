@@ -1,5 +1,6 @@
 ---
 title: "エンジニアのマサカリとの向き合い方 - QiitaFM"
+titleEn: "How engineers can deal with harsh criticism - QiitaFM"
 slug: "qiitafm_masakari"
 date: "2025-01-14T00:00+09:00"
 published: true

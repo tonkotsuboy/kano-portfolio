@@ -1,5 +1,6 @@
 ---
 title: "Software Design 2026年9月号「cmux - AIエージェントと並走する、CLIで操れるターミナル」"
+titleEn: "Software Design, September 2026: 'cmux: a CLI-driven terminal for working alongside AI agents'"
 slug: "cmux-software-design"
 date: "2026-08-18T00:00+09:00"
 published: true

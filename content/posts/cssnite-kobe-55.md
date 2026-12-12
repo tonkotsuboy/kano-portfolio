@@ -1,5 +1,6 @@
 ---
 title: "CSS Nite in Kobe, vol.55「モダンコーディング」"
+titleEn: "CSS Nite in Kobe, vol.55: 'Modern Coding'"
 slug: "cssnite-kobe-55"
 date: "2020-02-29T00:00+09:00"
 published: true

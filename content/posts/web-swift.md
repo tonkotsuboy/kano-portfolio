@@ -1,5 +1,6 @@
 ---
 title: "Webエンジニアに知ってほしいSwiftのスゴいところ5選"
+titleEn: "Five great things about Swift that web engineers should know"
 slug: "web-swift"
 date: "2015-12-18T00:00+09:00"
 published: true

@@ -1,5 +1,6 @@
 ---
 title: "AIによる高速開発をどう制御するか？ ガードレール設置で開発速度と品質を両立させたチームの事例"
+titleEn: "How do you keep fast AI development under control? A team that balanced speed and quality with guardrails"
 slug: "slide_ai_guardrail"
 date: "2026-02-04T00:00+09:00"
 published: true

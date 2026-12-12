@@ -1,5 +1,6 @@
 ---
 title: "CSS書くのって辛くない？ - QiitaFM"
+titleEn: "Isn't writing CSS painful? - QiitaFM"
 slug: "qiitafm_css"
 date: "2025-01-14T00:00+09:00"
 published: true

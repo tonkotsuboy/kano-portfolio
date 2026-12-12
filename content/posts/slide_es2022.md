@@ -1,5 +1,6 @@
 ---
 title: "これだけは押さえておきたい ES2022の便利機能"
+titleEn: "The handy ES2022 features you need to know"
 slug: "slide_es2022"
 date: "2022-10-21T00:00+09:00"
 published: true

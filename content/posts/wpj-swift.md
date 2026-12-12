@@ -1,5 +1,6 @@
 ---
 title: "WPJ「鹿野壮のWebデザイナーのためのiOSアプリ開発入門」"
+titleEn: "WPJ: 'Takeshi Kano's intro to iOS app development for web designers'"
 slug: "wpj-swift"
 date: "2017-09-11T00:00+09:00"
 published: true

@@ -1,5 +1,6 @@
 ---
 title: "使ってますか? CSSの:is()と:not()で複数セレクタ管理をラクにしよう"
+titleEn: "Using them yet? Simplify multiple selectors with CSS :is() and :not()"
 slug: "techfeed-advance-css-is-not"
 date: "2023-02-06T16:00+09:00"
 published: true

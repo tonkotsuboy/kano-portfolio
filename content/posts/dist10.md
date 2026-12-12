@@ -1,5 +1,6 @@
 ---
 title: "DIST.10「HTML5 Canvasコンテンツの高解像度対応はどこまで行うべきか」"
+titleEn: "DIST.10: 'How far should you go supporting high-resolution displays in HTML5 Canvas content?'"
 slug: "dist10"
 date: "2016-02-03T00:00+09:00"
 published: true

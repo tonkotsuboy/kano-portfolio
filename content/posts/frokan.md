@@ -1,5 +1,6 @@
 ---
 title: "Frontend de KANPAI! #02「JavaScriptのプログラミング速度を爆速化するWebStormの勧め」"
+titleEn: "Frontend de KANPAI! #02: 'Supercharge your JavaScript coding speed with WebStorm'"
 slug: "frokan"
 date: "2017-10-25T00:00+09:00"
 published: true

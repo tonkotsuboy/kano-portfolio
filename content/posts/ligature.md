@@ -1,5 +1,6 @@
 ---
 title: "リガチャ（合字）を使ってコードをかっこよくしよう -WebStorm・IntelliJ IDEA編-"
+titleEn: "Make your code look great with ligatures (WebStorm and IntelliJ IDEA)"
 slug: "ligature"
 date: "2016-11-24T00:00+09:00"
 published: true
