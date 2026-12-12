@@ -1,3 +1,4 @@
+import { expect, screen } from "storybook/test";
 import { Temporal } from "temporal-polyfill-lite";
 
 import { ArticleGrid } from "./ArticleGrid";
@@ -65,5 +66,27 @@ export const FewArticles: Story = {
 export const Empty: Story = {
   args: {
     posts: [],
+  },
+};
+
+export const FilterByTag: Story = {
+  args: {
+    posts: generatePosts(9),
+  },
+  name: "タグで絞り込む",
+  play: async ({ step, userEvent }) => {
+    await step("最初は9件すべてが並ぶ", async () => {
+      await expect(screen.getAllByRole("listitem")).toHaveLength(9);
+    });
+
+    await step("Zennのタグを押す", async () => {
+      await userEvent.click(screen.getByRole("button", { name: "Zenn" }));
+    });
+
+    await step("Zennの記事だけが残る", async () => {
+      await expect(screen.getByRole("button", { name: "Zenn" })).toHaveAttribute("aria-pressed", "true");
+      await expect(screen.getAllByRole("listitem")).toHaveLength(3);
+      await expect(screen.getByText("3 件")).toBeVisible();
+    });
   },
 };
