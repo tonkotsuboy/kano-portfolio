@@ -64,7 +64,8 @@ pnpm build             # Production build (tcm → velite → next build)
 pnpm test              # Vitest
 pnpm lint:css:fix      # Stylelint --fix
 pnpm lint:next:fix     # ESLint --fix
-pnpm markuplint        # HTML syntax check
+pnpm check             # All checks: tcm → velite → lint → typecheck → test
+pnpm lint              # ESLint + Stylelint (design rules) + Markuplint
 pnpm storybook         # UI component development
 pnpm chromatic         # Visual regression
 ```

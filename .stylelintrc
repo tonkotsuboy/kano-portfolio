@@ -1,47 +1,58 @@
 {
   "plugins": [
-    "stylelint-order"
+    "stylelint-order",
+    "./lint/kano-design.mjs"
   ],
   "extends": [
     "stylelint-config-standard",
     "stylelint-config-idiomatic-order"
   ],
-  "selector-pseudo-class-no-unknown": [
-    true,
-    {
-      "ignorePseudoClasses": [
-        "export",
-        "import",
-        "global",
-        "local",
-        "external"
-      ]
-    }
-  ],
-  "selector-type-no-unknown": [
-    true,
-    {
-      "ignoreTypes": [
-        "from"
-      ]
-    }
-  ],
-  "property-no-unknown": [
-    true,
-    {
-      "ignoreProperties": [
-        "composes",
-        "compose-with"
-      ]
-    }
-  ],
   "rules": {
     "no-descending-specificity": null,
     "selector-id-pattern": null,
-    "selector-class-pattern": null,
+    "selector-class-pattern": [
+      "^[a-z][a-zA-Z0-9]*$",
+      {
+        "message": "CSS Modules のクラス名は camelCase で書く"
+      }
+    ],
     "keyframes-name-pattern": null,
     "lightness-notation": "number",
     "hue-degree-notation": "number",
-    "alpha-value-notation": "number"
+    "alpha-value-notation": "number",
+    "declaration-property-value-disallowed-list": [
+      {
+        "text-wrap": [
+          "balance",
+          "pretty"
+        ],
+        "text-wrap-style": [
+          "balance",
+          "pretty"
+        ],
+        "word-break": [
+          "auto-phrase"
+        ]
+      },
+      {
+        "message": "和文に text-wrap: balance / pretty や word-break: auto-phrase を使わない（行頭が不自然な位置で割れる）。折り返しはブラウザ既定に任せる"
+      }
+    ],
+    "media-feature-name-value-allowed-list": [
+      {
+        "prefers-reduced-motion": [
+          "no-preference"
+        ]
+      },
+      {
+        "message": "prefers-reduced-motion: reduce のガードは globals.css の universal reset が担う。コンポーネントで重複させない"
+      }
+    ],
+    "kano/oklch-only": true,
+    "kano/gradient-color-space": true,
+    "kano/no-violet-hue": true,
+    "kano/glow-focus-visible-only": true,
+    "kano/shadow-tokens": true,
+    "kano/saturate-chrome-only": true
   }
 }
