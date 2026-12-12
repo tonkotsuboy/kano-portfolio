@@ -1,5 +1,5 @@
 /* 記事末尾のシェアバー。ThemeToggle / nav pill と同じ chrome ガラスピル。
-   hover は background + color のみで差別化し、深さ（translateY / scale）は足さない（DESIGN.md §6）。 */
+   hover は background + color のみで差別化し、深さ（translateY / scale）は足さない。 */
 .shareBar {
   display: flex;
   align-items: center;
@@ -28,7 +28,7 @@
   background: var(--glass-card-hover-bg);
 
   /* 前景色は --liquid-primary-accessible を使う（--liquid-primary（黄色）は背景専用で、
-     ライトのガラス面上だと WCAG AA 3:1 を割る）。DESIGN.md §2 / §9 参照。 */
+     ライトのガラス面上だと WCAG AA 3:1 を割る）。 */
   color: var(--liquid-primary-accessible);
 }
 

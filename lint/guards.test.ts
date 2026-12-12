@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { Linter } from "eslint";
 import react from "eslint-plugin-react";
 import stylelint from "stylelint";
@@ -86,5 +89,24 @@ describe("ESLint のプロジェクトルール", () => {
       lintTsx(`import { useRouter } from "next/navigation"; export const r = useRouter;
 export const A = () => <><a href="https://x.com" target="_blank">X</a><button type="button">OK</button></>;`),
     ).toEqual([]);
+  });
+});
+
+// 評価で、候補がコードコメントの「DESIGN.md §7」などをそのまま書き写すことが繰り返し起きた。
+// 文書は削除したので、参照が残ると読み手を存在しないファイルへ誘導する
+describe("削除した文書への参照", () => {
+  const listFiles = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory() ? listFiles(join(dir, entry.name)) : [join(dir, entry.name)],
+    );
+
+  it("app/ と lint/ と設定ファイルに DESIGN.md や .claude/rules への参照がない", () => {
+    const files = [...listFiles("app"), ...listFiles("lint"), "next.config.js", "README.md"].filter(
+      (file) => /\.(?:css|md|mjs|js|ts|tsx)$/.test(file) && !file.endsWith("guards.test.ts"),
+    );
+    const offenders = files.filter((file) =>
+      /DESIGN\.md|\.claude\/(?:rules|skills)/.test(readFileSync(file, "utf8")),
+    );
+    expect(offenders).toEqual([]);
   });
 });

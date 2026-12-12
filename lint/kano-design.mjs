@@ -36,7 +36,7 @@ const rule = (name, message, check) => {
 export default [
   rule(
     "oklch-only",
-    "色相を持つ色は oklch() で書く。hex / rgb() / hsl() は白黒の透過 rgba(255,255,255,a) / rgba(0,0,0,a) だけ許可（DESIGN.md §0）",
+    "色相を持つ色は oklch() で書く。hex / rgb() / hsl() は白黒の透過 rgba(255,255,255,a) / rgba(0,0,0,a) だけ許可",
     (root, reject) => {
       root.walkDecls((decl) => {
         for (const match of decl.value.matchAll(LEGACY_COLOR)) {
