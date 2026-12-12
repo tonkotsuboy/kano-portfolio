@@ -27,9 +27,9 @@ Portfolio site for [Takeshi Kano (@tonkotsuboy_com)](https://x.com/tonkotsuboy_c
 
 ## Design System / デザインシステム
 
-A three-layer composition inspired by Apple's Liquid Glass: ambient mesh background × translucent cards × specular highlights. See [`DESIGN.md`](./DESIGN.md) for the full spec.
+A three-layer composition inspired by Apple's Liquid Glass: ambient mesh background × translucent cards × specular highlights. Tokens live in `app/styles/globals.css`; mechanical rules are enforced by Stylelint (`lint/kano-design.mjs`), and judgment calls are listed in `CLAUDE.md`.
 
-Apple の Liquid Glass にインスパイアされた **3 層構造**（アンビエントメッシュ × 半透明カード × 鏡面ハイライト）。詳細は [`DESIGN.md`](./DESIGN.md) を参照。
+Apple の Liquid Glass にインスパイアされた **3 層構造**（アンビエントメッシュ × 半透明カード × 鏡面ハイライト）。トークンは `app/styles/globals.css`、機械的に判定できる規約は Stylelint（`lint/kano-design.mjs`）、lint で拾えない判断は `CLAUDE.md` にある。
 
 - All chromatic values are written in `oklch()`. / 色相を持つ値はすべて `oklch()` で記述
 - Gradients explicitly declare an interpolation color space (`linear-gradient(in oklch ...)`). / グラデーションは補間色空間を明示
@@ -64,7 +64,8 @@ pnpm build             # Production build (tcm → velite → next build)
 pnpm test              # Vitest
 pnpm lint:css:fix      # Stylelint --fix
 pnpm lint:next:fix     # ESLint --fix
-pnpm markuplint        # HTML syntax check
+pnpm check             # All checks: tcm → velite → lint → typecheck → test
+pnpm lint              # ESLint + Stylelint (design rules) + Markuplint
 pnpm storybook         # UI component development
 pnpm chromatic         # Visual regression
 ```

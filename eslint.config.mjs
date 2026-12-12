@@ -42,6 +42,7 @@ export default defineConfig([
         "next.config.js",
         "eslint.config.mjs",
         "check-unused-css.mjs",
+        "lint/*.mjs",
         "postcss.config.mjs",
         ".claude/**/*",
     ] },
@@ -139,9 +140,20 @@ export default defineConfig([
                 selector: "JSXAttribute[name.name='className'] TemplateLiteral",
                 message: "Use clsx() instead of template literals for className",
             }, {
-                selector: "JSXAttribute[name.name='rel'] > Literal[value=/noopener/]",
-                message: "rel='noopener' is set by browsers by default for target='_blank'. Remove it.",
+                selector: "JSXAttribute[name.name='rel'] > Literal[value=/noopener|noreferrer/]",
+                message: "外部リンクは target=\"_blank\" だけにする。noopener はブラウザが自動付与し、noreferrer は kano.codes 由来のリファラ計測を消す（機密 URL へのリンクだけは eslint-disable で理由を書いて例外にする）",
+            }, {
+                selector: "JSXText[value=/\\p{Extended_Pictographic}/u]",
+                message: "絵文字を UI 装飾に使わない。アイコンは lucide-react / simple-icons を使う",
             }],
+            "no-restricted-imports": ["error", {
+                paths: [{
+                    importNames: ["usePathname"],
+                    message: "アクティブなナビ判定は Server Component で確定させ、<Header currentPath> で渡す（usePathname は SSG/ISR で null になり pill が消える）",
+                    name: "next/navigation",
+                }],
+            }],
+            "react/button-has-type": "error",
         },
     },
 ]);

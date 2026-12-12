@@ -79,9 +79,9 @@
   appearance: none;
 }
 
-.searchBox input:focus {
+.searchBox input:focus-visible {
   border-color: var(--liquid-primary);
-  box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
+  box-shadow: var(--glow-yellow);
 }
 
 /* Tags */
@@ -188,7 +188,7 @@
   z-index: 1;
   animation: shimmer 1.5s infinite;
   background: linear-gradient(
-    90deg,
+    in oklch 90deg,
     transparent calc(var(--shimmer-x) - 30%),
     rgb(255 255 255 / 0.3) var(--shimmer-x),
     transparent calc(var(--shimmer-x) + 30%)
@@ -284,7 +284,6 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.4;
-  text-wrap: pretty;
 }
 
 /* Arrow */
