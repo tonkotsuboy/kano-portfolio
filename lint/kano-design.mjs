@@ -8,7 +8,7 @@ const {
 const LEGACY_COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb)\(([^)]*)\)/gi;
 const OKLCH = /\boklch\(\s*([\d.]+%?)\s+([\d.]+)\s+([\d.]+)/gi;
 const GRADIENT = /\b(?:repeating-)?(?:linear|radial|conic)-gradient\(\s*([^,]*)/gi;
-const SHADOW_COLOR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|color)\(|\boklch\((?!\s*from\s+var\()/i;
+const SHADOW_COLOR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|color|color-mix)\(|\boklch\((?!\s*from\s+var\()/i;
 const CHROME_FILE = /\/features\/(?:layout|theme)\//;
 
 const isWhiteOrBlack = (args) => {
@@ -83,8 +83,9 @@ export default [
         if (!decl.value.includes("--glow-yellow") || decl.prop.startsWith("--")) {
           return;
         }
-        const selector = decl.parent?.selector ?? "";
-        if (!selector.includes(":focus-visible")) {
+        // セレクタリストは全部が :focus-visible のときだけ許可する（`.a:hover, .a:focus-visible` を通さない）
+        const selectors = decl.parent?.selectors ?? [];
+        if (selectors.length === 0 || !selectors.every((s) => s.includes(":focus-visible"))) {
           reject(decl, "--glow-yellow");
         }
       });

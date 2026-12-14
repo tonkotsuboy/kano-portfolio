@@ -21,8 +21,10 @@ describe("stylelint のデザインルール", () => {
     ["kano/gradient-color-space", ".a { background: linear-gradient(90deg, red, blue); }"],
     ["kano/no-violet-hue", ".a { background: oklch(0.7 0.15 310); }"],
     ["kano/glow-focus-visible-only", ".a { box-shadow: var(--glow-yellow); }"],
+    ["kano/glow-focus-visible-only", ".a:hover, .a:focus-visible { box-shadow: var(--glow-yellow); }"],
     ["kano/shadow-tokens", ".a { box-shadow: 0 4px 12px oklch(0.787 0.158 79 / 0.3); }"],
     ["kano/shadow-tokens", ".a { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9); }"],
+    ["kano/shadow-tokens", ".a { box-shadow: 0 0 0 4px color-mix(in oklch, var(--liquid-primary) 20%, transparent); }"],
     ["kano/saturate-chrome-only", ".a { backdrop-filter: blur(12px) saturate(180%); }"],
     ["declaration-property-value-disallowed-list", ".a { text-wrap: balance; }"],
     ["media-feature-name-value-allowed-list", "@media (prefers-reduced-motion: reduce) { .a { color: red; } }"],
@@ -87,7 +89,7 @@ describe("ESLint のプロジェクトルール", () => {
   it("正しい書き方は通す", () => {
     expect(
       lintTsx(`import { useRouter } from "next/navigation"; export const r = useRouter;
-export const A = () => <><a href="https://x.com" target="_blank">X</a><button type="button">OK</button></>;`),
+export const A = () => <><a href="https://x.com" target="_blank">X</a><button type="button">OK</button><p>© 2026 Kano™ ®</p></>;`),
     ).toEqual([]);
   });
 });

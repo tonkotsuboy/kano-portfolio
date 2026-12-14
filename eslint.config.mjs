@@ -143,7 +143,7 @@ export default defineConfig([
                 selector: "JSXAttribute[name.name='rel'] > Literal[value=/noopener|noreferrer/]",
                 message: "外部リンクは target=\"_blank\" だけにする。noopener はブラウザが自動付与し、noreferrer は kano.codes 由来のリファラ計測を消す（機密 URL へのリンクだけは eslint-disable で理由を書いて例外にする）",
             }, {
-                selector: "JSXText[value=/\\p{Extended_Pictographic}/u]",
+                selector: "JSXText[value=/(?![©®™])\\p{Extended_Pictographic}/u]",
                 message: "絵文字を UI 装飾に使わない。アイコンは lucide-react / simple-icons を使う",
             }],
             "no-restricted-imports": ["error", {
