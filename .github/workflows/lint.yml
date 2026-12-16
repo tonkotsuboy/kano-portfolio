@@ -23,11 +23,13 @@ jobs:
           cache: "pnpm"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Generate CSS Module types
+        run: pnpm tcm
       - name: Build Velite content
         run: pnpm velite build
-      - name: Run ESLint
-        run: pnpm lint:next:fix
-      - name: Run Stylelint
-        run: pnpm lint:css:fix
+      - name: Run linters (ESLint / Stylelint / Markuplint)
+        run: pnpm lint
+      - name: Type check
+        run: pnpm typecheck
       - name: Check unused CSS class selectors
         run: pnpm check:unused-css

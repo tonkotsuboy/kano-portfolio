@@ -1,7 +1,7 @@
 /* =====================================================================
  * 記事詳細ページ — Variant A「Classic Minimal Reader」
  * 中央 1 カラム（720px）の読み物ビュー。content layer はガラスで包まない
- * （DESIGN.md: Liquid Glass は chrome 専用）。トークンは globals.css を参照。
+ * （Liquid Glass は chrome 専用）。トークンは globals.css を参照。
  * ===================================================================== */
 
 /* 読書進捗バー（装飾・JS ゼロ）。スクロール量に応じて scaleX(0→1)。
@@ -189,7 +189,7 @@
 }
 
 /* 下線は本文中のインラインリンクだけに引く。カード化されたリンクは除外する
-   （DESIGN.md「本文以外での下線装飾」を避ける）。 */
+   （本文以外での下線装飾は避ける）。 */
 .body a:not([data-linkcard], [data-downloadcard]) {
   color: var(--liquid-primary-accessible);
   text-decoration: underline;
@@ -376,7 +376,7 @@
   background: oklch(0.787 0.158 79 / 0.2);
 
   /* コードブロックは常時ダーク背景（oklch(0.18 …)）のため、前景に --liquid-primary を使う。
-     DESIGN.md の「前景テキストには --liquid-primary-accessible」は明背景向けの規約で、
+     「前景テキストには --liquid-primary-accessible」は明背景向けの規約で、
      ここではダーク背景に対し十分なコントラストが取れるため意図的に primary を使用している。 */
   color: var(--liquid-primary);
   font-size: 10px;
@@ -526,7 +526,7 @@
 
 /* ローカルファイルのダウンロードカード（段落リンクから注入される）。
    content layer の要素なので backdrop-filter は使わず、bg + border + shadow-rest の最小構成にする
-   （DESIGN.md「Liquid Glass の使用範囲」）。 */
+   （Liquid Glass は chrome 専用）。 */
 .body [data-downloadcard] {
   display: flex;
   align-items: center;

@@ -7,18 +7,20 @@
   "scripts": {
     "build": "npm run tcm && velite build && next build",
     "build-storybook": "storybook build",
+    "check": "pnpm tcm && velite build && pnpm lint && pnpm typecheck && pnpm test",
     "check:unused-css": "node check-unused-css.mjs",
+    "chromatic": "node --env-file=.env.local node_modules/chromatic/dist/bin.cjs",
     "dev": "npm run tcm && velite build --watch & next dev",
+    "lint": "eslint . && stylelint \"**/*.module.css\" && stylelint --config lint/tokens.config.json \"app/styles/*.css\" && markuplint -p './**/*.tsx'",
     "lint:css:fix": "stylelint \"**/*.module.css\" --fix",
     "lint:next:fix": "eslint --fix .",
-    "markuplint": "markuplint -p './**/*.tsx'",
     "prepare": "lefthook install || true",
     "start": "next start",
     "storybook": "storybook dev -p 6006",
     "tcm": "tcm app",
     "tcm:watch": "tcm app --watch",
     "test": "vitest run",
-    "chromatic": "node --env-file=.env.local node_modules/chromatic/dist/bin.cjs"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "clsx": "^2.1.1",

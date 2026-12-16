@@ -69,7 +69,6 @@
   color: var(--text-primary);
   font-size: 1.5rem;
   font-weight: 800;
-  text-wrap: balance;
 }
 
 .role {
@@ -135,7 +134,6 @@
   color: var(--text-secondary);
   font-size: 0.875rem;
   line-height: 2;
-  text-wrap: pretty;
 }
 
 .bioText + .bioText {
@@ -197,7 +195,6 @@
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.4;
-  text-wrap: balance;
 }
 
 .bookPublisher {

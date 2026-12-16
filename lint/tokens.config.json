@@ -1,0 +1,10 @@
+{
+  "plugins": ["./kano-design.mjs"],
+  "rules": {
+    "kano/oklch-only": true,
+    "kano/gradient-color-space": true,
+    "kano/no-violet-hue": true,
+    "kano/glow-focus-visible-only": true,
+    "kano/shadow-tokens": true
+  }
+}

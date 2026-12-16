@@ -20,8 +20,8 @@ const nextConfig = {
       },
       {
         // 現代ブラウザのデフォルトと同じだが、明示することで「rel="noreferrer"
-        // を付けない」という外部リンクポリシー（DESIGN.md §7 /
-        // .claude/rules/react-typescript.md）の前提を可視化する。
+        // を付けない」という外部リンクポリシー（ESLint の no-restricted-syntax で
+        // 強制）の前提を可視化する。
         source: "/(.*)",
         headers: [
           {
