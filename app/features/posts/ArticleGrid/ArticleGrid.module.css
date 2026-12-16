@@ -120,6 +120,17 @@
   color: var(--text-on-yellow);
 }
 
+/* 件数はラベルより一段控えめに。選択中は黄色背景の上なので文字色を引き継ぐ */
+.tagCount {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tagButton[aria-pressed="true"] .tagCount {
+  color: inherit;
+}
+
 /* Article List */
 .list {
   display: grid;
