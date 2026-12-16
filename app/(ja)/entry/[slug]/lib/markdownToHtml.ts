@@ -119,7 +119,8 @@ export const wrapStandaloneImages = (html: string): string => {
 
   return html
     .replace(/<p>\s*(<img\b[^>]*?>)\s*<\/p>/g, (_match, img: string) => wrap(img))
-    .replace(/(^|\n)(<img\b[^>]*?>)(?=\n|$)/g, (_match, lead: string, img: string) => `${lead}${wrap(img)}`);
+    // marked 18 以降は HTML ブロック末尾の改行を出力しないため、直後に次ブロックのタグが続くケースも単独ブロックとみなす。
+    .replace(/(^|\n)(<img\b[^>]*?>)(?=\n|$|<)/g, (_match, lead: string, img: string) => `${lead}${wrap(img)}`);
 };
 
 // Marked インスタンスはモジュールスコープで 1 度だけ生成・設定する

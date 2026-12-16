@@ -230,6 +230,12 @@ describe("markdownToHtml", () => {
     expect(html).toContain('loading="lazy"');
   });
 
+  test("前後に段落があるサイズ記法の画像も figure でラップする", async () => {
+    const html = await markdownToHtml('前の段落\n\n![コード](/x.png =300x "コード")\n\n後の段落');
+    expect(html).toContain("<figure data-figure>");
+    expect(html).toContain("<figcaption>コード</figcaption>");
+  });
+
   test("空文字は空文字を返す", async () => {
     expect(await markdownToHtml("   ")).toBe("");
   });
