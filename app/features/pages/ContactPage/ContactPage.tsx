@@ -1,8 +1,9 @@
 import clsx from "clsx";
-import { ChevronRight, Linkedin, Mail } from "lucide-react";
+import { ChevronRight, Mail } from "lucide-react";
 import Link from "next/link";
 import { siX } from "simple-icons";
 
+import { Linkedin } from "../../../components/ui/icons/BrandIcons";
 import { SimpleIcon } from "../../../components/ui/icons/SimpleIcon";
 import { getDictionary } from "../../../i18n/dictionaries";
 import hoverStyles from "../../../styles/card-hover.module.css";

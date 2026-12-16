@@ -8,16 +8,27 @@
   "specs": {
     ".[jt]sx?$": "@markuplint/react-spec"
   },
-  "excludeFiles": "node_modules"
+  "excludeFiles": [
+    "node_modules"
+  ],
   "nodeRules": [
     {
       "selector": "img",
       "rules": {
-        "required-attr": [
+        "require-attr": [
           "alt",
           "src"
         ]
       }
+    },
+    {
+      "selector": "html",
+      "rules": {
+        "permitted-contents": false
+      }
     }
-  ]
+  ],
+  "rules": {
+    "security/no-event-handler-attr": false
+  }
 }

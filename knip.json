@@ -9,6 +9,7 @@
     ".storybook/**"
   ],
   "ignoreDependencies": [
+    "@markuplint/react-spec",
     "@typescript/native"
   ],
   "project": [

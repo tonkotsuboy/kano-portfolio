@@ -1,9 +1,10 @@
 import clsx from "clsx";
-import { ChevronRight, Codepen, Linkedin, Presentation, Rss } from "lucide-react";
+import { ChevronRight, Presentation, Rss } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { siGithub, siQiita, siX, siZenn } from "simple-icons";
 
+import { Codepen, Linkedin } from "../../../components/ui/icons/BrandIcons";
 import { SimpleIcon } from "../../../components/ui/icons/SimpleIcon";
 import { getDictionary } from "../../../i18n/dictionaries";
 import hoverStyles from "../../../styles/card-hover.module.css";

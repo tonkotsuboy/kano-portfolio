@@ -1,6 +1,7 @@
-import { Linkedin, Rss } from "lucide-react";
+import { Rss } from "lucide-react";
 import { siGithub, siX } from "simple-icons";
 
+import { Linkedin } from "../../../components/ui/icons/BrandIcons";
 import { SimpleIcon } from "../../../components/ui/icons/SimpleIcon";
 import { getDictionary } from "../../../i18n/dictionaries";
 import { feedPath } from "../../../i18n/languages";
