@@ -85,12 +85,17 @@ export const FilterByTag: Story = {
       await expect(screen.getAllByRole("listitem")).toHaveLength(9);
     });
 
+    await step("タグに記事の件数が出る", async () => {
+      await expect(screen.getByRole("button", { name: "すべて 9" })).toBeVisible();
+      await expect(screen.getByRole("button", { name: "Zenn 3" })).toBeVisible();
+    });
+
     await step("Zennのタグを押す", async () => {
-      await userEvent.click(screen.getByRole("button", { name: "Zenn" }));
+      await userEvent.click(screen.getByRole("button", { name: "Zenn 3" }));
     });
 
     await step("Zennの記事だけが残る", async () => {
-      await expect(screen.getByRole("button", { name: "Zenn" })).toHaveAttribute("aria-pressed", "true");
+      await expect(screen.getByRole("button", { name: "Zenn 3" })).toHaveAttribute("aria-pressed", "true");
       await expect(screen.getAllByRole("listitem")).toHaveLength(3);
       await expect(screen.getByText("3 件")).toBeVisible();
     });

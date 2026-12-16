@@ -58,20 +58,20 @@ export const ArticleGrid: FC<Props> = ({ contentLanguageLabel, labels, lang, pos
     return { href, isExternal } as const;
   }, []);
 
-  const allTags = useMemo(() => {
-    const tagSet = new Set<string>();
+  const { allTags, tagCounts } = useMemo(() => {
+    // 絞り込みと同じ条件（tags か medium に含まれる）で、1 記事を 1 回だけ数える
+    const counts = new Map<string, number>();
     posts.forEach((post) => {
-      post.tags.forEach((tag) => tagSet.add(tag));
-      if (post.medium) {
-        tagSet.add(post.medium);
-      }
+      new Set([...post.tags, post.medium].filter(Boolean)).forEach((tag) => {
+        counts.set(tag, (counts.get(tag) ?? 0) + 1);
+      });
     });
     const preferredOrder = ["執筆記事", "書籍", "インタビュー"];
-    const ordered = preferredOrder.filter((tag) => tagSet.has(tag));
-    const rest = Array.from(tagSet)
+    const ordered = preferredOrder.filter((tag) => counts.has(tag));
+    const rest = Array.from(counts.keys())
       .filter((tag) => !preferredOrder.includes(tag))
       .sort();
-    return [...ordered, ...rest];
+    return { allTags: [...ordered, ...rest], tagCounts: counts };
   }, [posts]);
 
   const filteredPosts: Post[] = useMemo(() => {
@@ -160,7 +160,7 @@ export const ArticleGrid: FC<Props> = ({ contentLanguageLabel, labels, lang, pos
                   setSelectedTag("all");
                 }}
               >
-                {labels.all}
+                {labels.all} <span className={styles.tagCount}>{posts.length}</span>
               </button>
               {allTags.map((tag) => (
                 <button
@@ -172,7 +172,7 @@ export const ArticleGrid: FC<Props> = ({ contentLanguageLabel, labels, lang, pos
                     setSelectedTag(tag);
                   }}
                 >
-                  {tagLabel(tagLabels, tag)}
+                  {tagLabel(tagLabels, tag)} <span className={styles.tagCount}>{tagCounts.get(tag)}</span>
                 </button>
               ))}
             </div>
