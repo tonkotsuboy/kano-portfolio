@@ -1,5 +1,5 @@
 // 段落だけで構成された外部リンク（`<p><a href="https://...">テキスト</a></p>`）を OGP 風カードへ変換する。
-// リンク先の og:image をビルド時に取得し、取得できなければグラデ＋頭文字のプレースホルダーへフォールバックする。
+// 画像は既定でリンク先の og:image をビルド時に取得し、なければグラデ＋頭文字のプレースホルダーへフォールバックする。
 // 注入する HTML 側のフックはすべて data 属性で持つ（CSS Modules はクラス名をハッシュ化するため）。
 // 入力は著者自身の Markdown（ビルド時 SSG）であり信頼できる前提。
 
@@ -31,7 +31,7 @@ const brandIcons = [{ pattern: /(^|\.)amazon\./, svg: shoppingBagIcon }] as cons
 const getBrandIcon = (host: string): null | string =>
   brandIcons.find(({ pattern }) => pattern.test(host))?.svg ?? null;
 
-// サムネ要素を組み立てる。優先順位は og:image → ブランド／カテゴリーアイコン → ホスト名の頭文字。
+// サムネ要素を組み立てる。優先順位は画像 → ブランド／カテゴリーアイコン → ホスト名の頭文字。
 const buildThumb = (host: string, ogImage: null | string): string => {
   if (ogImage) {
     return `<span data-linkcard-thumb data-has-image><img src="${ogImage}" alt="" loading="lazy"></span>`;
@@ -61,7 +61,7 @@ const buildLinkCard = (href: string, text: string, ogImage: null | string): stri
 
 export const transformLinkCards = async (
   html: string,
-  fetchOg: (_url: string) => Promise<null | string> = fetchOgImage,
+  resolveCardImage: (_url: string) => Promise<null | string> = fetchOgImage,
 ): Promise<string> => {
   const matches = [...html.matchAll(LINK_PATTERN)];
   if (matches.length === 0) {
@@ -73,7 +73,7 @@ export const transformLinkCards = async (
     raw: match[0],
     text: match[2] ?? "",
   }));
-  const images = await Promise.all(links.map(({ href }) => fetchOg(href)));
+  const images = await Promise.all(links.map(({ href }) => resolveCardImage(href)));
 
   return links.reduce((acc, { href, raw, text }, index) => {
     const card = buildLinkCard(href, text, images[index] ?? null);

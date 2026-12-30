@@ -147,14 +147,17 @@ marked.use({
   },
 });
 
-export const markdownToHtml = async (markdown: string): Promise<string> => {
+export const markdownToHtml = async (
+  markdown: string,
+  resolveCardImage?: (_url: string) => Promise<null | string>,
+): Promise<string> => {
   if (!markdown.trim()) {
     return "";
   }
 
   const rawHtml = await marked.parse(transformSizedImages(markdown));
   // 外部リンク（https?://）と ローカルファイル（/foo.pdf）で狙うパターンが排他なので順序は問わない。
-  const withLinkCards = await transformLinkCards(rawHtml);
+  const withLinkCards = await transformLinkCards(rawHtml, resolveCardImage);
   const withDownloadCards = transformDownloadCards(withLinkCards);
 
   return wrapStandaloneImages(withDownloadCards);

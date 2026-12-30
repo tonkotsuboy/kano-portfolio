@@ -15,6 +15,7 @@ import { ArticleInteractions } from "./components/ArticleInteractions";
 import { EntryCover } from "./components/EntryCover";
 import { EntryMeta } from "./components/EntryMeta";
 import { ShareBar } from "./components/ShareBar";
+import { createCardImageResolver } from "./lib/cardImage";
 import { markdownToHtml } from "./lib/markdownToHtml";
 import styles from "./page.module.css";
 
@@ -102,7 +103,7 @@ export const generateMetadata = async ({ params }: Params): Promise<Metadata> =>
 const Page = async ({ params }: Params) => {
   const { slug } = await params;
   const post = getPost(slug);
-  const bodyHtml = await markdownToHtml(loadMarkdownBody(slug));
+  const bodyHtml = await markdownToHtml(loadMarkdownBody(slug), createCardImageResolver(posts));
   const coverSrc = typeof post.thumbnail === "string" ? post.thumbnail : "";
   const isCoverAvailable = coverSrc.length > 0;
   const isLinkUrlAvailable = typeof post.linkUrl === "string" && post.linkUrl.trim().length > 0;
