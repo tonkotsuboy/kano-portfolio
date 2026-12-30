@@ -1,4 +1,3 @@
-// リンクカードのサムネを決める。実績に登録済みの URL は手元のサムネを使い、なければ og:image を取得する。
 // connpass やレバテックはボットを遮断し、X は og:image を返さないため、取得だけでは画像が出ない。
 
 import { fetchOgImage } from "./ogImage";
