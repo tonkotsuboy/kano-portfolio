@@ -96,6 +96,15 @@ export const ja = {
       read: "記事を読む",
     },
   },
+  share: {
+    bluesky: "Bluesky で共有",
+    copied: "リンクをコピーしました",
+    copy: "リンクをコピー",
+    hatena: "はてなブックマークに追加",
+    reddit: "Reddit で共有",
+    share: "共有",
+    x: "X で共有",
+  },
   site: {
     description: basicDescription,
     title: SiteTitle,

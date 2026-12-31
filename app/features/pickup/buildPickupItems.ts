@@ -1,10 +1,12 @@
 import { SiteUrl } from "../../constants";
+import { entryHref } from "../../i18n/content";
 import { compareByDateAsc, compareByDateDesc } from "../../lib/dateCompare";
 import { getThumbnailUrl, isLogoLikeThumbnail } from "../../lib/thumbnail";
 import { filterUpcomingTalks } from "../talks/filterUpcomingTalks";
 
 import type { PickupItem } from "./PickupItem";
-import type { Post, Talk } from "@/.velite";
+import type { LocalizedPost } from "../../i18n/content";
+import type { Talk } from "@/.velite";
 import type { Temporal } from "temporal-polyfill-lite";
 
 /**
@@ -20,13 +22,14 @@ const PINNED_POST_SLUGS = ["slide_zennfes_autumn_2026", "2026-all"];
  */
 const TRAILING_PINNED_POST_SLUG = "ts-code-recipe";
 
-function postToItem(post: Post): PickupItem {
+function postToItem(post: LocalizedPost): PickupItem {
   const external = post.permalink.startsWith("http");
   return {
+    contentLang: post.contentLang,
     cta: external ? "read" : "details",
     date: post.date,
     external,
-    href: post.permalink,
+    href: external ? post.permalink : entryHref(post),
     isLogoLikeThumbnail: isLogoLikeThumbnail(post.thumbnail, post.permalink, SiteUrl),
     slug: post.slug,
     thumbnail: getThumbnailUrl(post.thumbnail, post.permalink, SiteUrl),
@@ -36,6 +39,7 @@ function postToItem(post: Post): PickupItem {
 
 function talkToItem(talk: Talk): PickupItem {
   return {
+    contentLang: "ja",
     cta: "apply",
     date: talk.date,
     external: true,
@@ -53,7 +57,7 @@ function talkToItem(talk: Talk): PickupItem {
  * その後ろに常設枠の `TRAILING_PINNED_POST_SLUG` を置く。
  * `publishedPosts` は公開済みに絞り込み済みの記事を受け取る前提（呼び出し側で filter 済み）。
  */
-export function buildPickupItems(publishedPosts: Post[]): PickupItem[] {
+export function buildPickupItems(publishedPosts: LocalizedPost[]): PickupItem[] {
   const pinnedItems = PINNED_POST_SLUGS.map((slug) =>
     publishedPosts.find((post) => post.slug === slug),
   )

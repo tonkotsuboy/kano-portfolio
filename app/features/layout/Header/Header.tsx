@@ -22,6 +22,8 @@ type HeaderProps = {
   /** 表示中のページ。言語の接頭辞を付けない形で渡す。該当がなければ "" */
   currentPath: "" | PagePath;
   lang: Lang;
+  /** 言語の切り替え先が currentPath と違うときに渡す（例: 記事の詳細は WORKS の下だが、切り替え先は同じ記事） */
+  languageSwitchPath?: PagePath;
 }
 
 const navLinks: NavLinkItem[] = [
@@ -30,7 +32,7 @@ const navLinks: NavLinkItem[] = [
   { key: "contact", path: "/contact" },
 ];
 
-export const Header: FC<HeaderProps> = ({ currentPath, lang }) => {
+export const Header: FC<HeaderProps> = ({ currentPath, lang, languageSwitchPath }) => {
   const dictionary = getDictionary(lang);
 
   return (
@@ -64,7 +66,7 @@ export const Header: FC<HeaderProps> = ({ currentPath, lang }) => {
 
         {/* Actions */}
         <div className={styles.actions}>
-          <LanguageSwitch currentPath={currentPath} lang={lang} />
+          <LanguageSwitch currentPath={languageSwitchPath ?? currentPath} lang={lang} />
           <ThemeToggle labels={dictionary.themeToggle} />
         </div>
       </div>

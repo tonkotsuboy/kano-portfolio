@@ -84,7 +84,7 @@ const PickupCard: FC<CardProps> = ({ contentLanguageLabel, ctaLabel, dateLabel, 
 };
 
 type Props = {
-  /** リンク先が日本語であることを示す印。日本語のページでは渡さない */
+  /** リンク先の言語がページの言語と違うカードに出す印 */
   contentLanguageLabel?: string | undefined;
   eyebrow: string;
   headingId: string;
@@ -117,7 +117,7 @@ export const Pickup: FC<Props> = ({ contentLanguageLabel, eyebrow, headingId, it
           {items.map((item, index) => (
             <PickupCard
               key={item.slug}
-              contentLanguageLabel={contentLanguageLabel}
+              contentLanguageLabel={item.contentLang === lang ? undefined : contentLanguageLabel}
               ctaLabel={dictionary.pickup.cta[item.cta]}
               dateLabel={formatDate(lang, item.date)}
               item={item}

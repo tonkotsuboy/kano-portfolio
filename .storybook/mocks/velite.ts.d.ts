@@ -14,3 +14,5 @@ export type Post = {
 };
 
 export const posts: Post[];
+
+export const postsEn: { description: string; slug: string }[];

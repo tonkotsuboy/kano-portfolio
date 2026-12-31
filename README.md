@@ -92,6 +92,7 @@ app/
 └── lib/                  # Pure functions
 
 content/posts/*.md        # Articles read by Velite (frontmatter + Markdown)
+content/posts-en/*.md     # English versions of articles, served at /en/entry/[slug] / 記事の英語版
 .velite/                  # Auto-generated typed JSON (gitignored)
 ```
 

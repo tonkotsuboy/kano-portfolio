@@ -2,8 +2,8 @@ import { SiteUrl } from "../constants";
 
 import type { Lang } from "./dictionaries";
 
-/** 全言語にあるページのパス。言語の接頭辞は付けない */
-export type PagePath = "/" | "/about" | "/contact";
+/** 言語の接頭辞を付けないページのパス。記事の詳細（/entry/*）は英語版があるとは限らない */
+export type PagePath = "/" | "/about" | "/contact" | `/entry/${string}`;
 
 /** 言語ごとに Intl へ渡すロケールと、ページを置く URL の接頭辞（日本語はルート直下） */
 const languages = {

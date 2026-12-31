@@ -44,6 +44,15 @@ export default defineConfig({
           permalink: data.targetUrl ?? `/entry/${data.slug}`,
         })),
     },
+    // 記事の英語版。タイトルは日本語の記事の titleEn を使う
+    postsEn: {
+      name: "PostEn",
+      pattern: "posts-en/*.md",
+      schema: s.object({
+        description: s.string(),
+        slug: s.string(),
+      }),
+    },
   },
   markdown: {
     rehypePlugins: [
