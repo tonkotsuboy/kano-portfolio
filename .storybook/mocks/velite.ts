@@ -32,6 +32,8 @@ const mockPosts: Post[] = [
 
 export const posts = mockPosts;
 
+export const postsEn: { description: string; slug: string }[] = [];
+
 export type Talk = {
   date: string;
   eventName: string;

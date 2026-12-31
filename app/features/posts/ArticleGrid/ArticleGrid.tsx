@@ -8,32 +8,28 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Temporal } from "temporal-polyfill-lite";
 
 import { SiteUrl } from "../../../constants";
+import { entryHref, tagLabel } from "../../../i18n/content";
 import { formatCount, formatDate } from "../../../i18n/format";
 import { getThumbnailUrl, isLogoLikeThumbnail } from "../../../lib/thumbnail";
 import hoverStyles from "../../../styles/card-hover.module.css";
 
 import styles from "./ArticleGrid.module.css";
 
+import type { LocalizedPost } from "../../../i18n/content";
 import type { Dictionary, Lang } from "../../../i18n/dictionaries";
-import type { Post } from "@/.velite";
 import type { FC } from "react";
 
 type Props = {
-  /** リンク先が日本語であることを示す印。日本語のページでは渡さない */
+  /** リンク先の言語がページの言語と違うカードに出す印 */
   contentLanguageLabel?: string | undefined;
   labels: Dictionary["articleGrid"];
   lang: Lang;
-  posts: Post[];
+  posts: LocalizedPost[];
 }
 
 const INITIAL_COUNT = 20;
 const LOAD_MORE_COUNT = 20;
 const MONTH_LABELS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"] as const;
-
-/** 種別やタグは日本語の値のまま持ち、表示だけ辞書で言語に合わせる */
-function tagLabel(tagLabels: Dictionary["articleGrid"]["tagLabels"], tag: string): string {
-  return (tagLabels as Record<string, string | undefined>)[tag] ?? tag;
-}
 
 function formatArticleDate(dateStr: string, lang: Lang): { day: string; full: string; month: string } {
   const zdt = Temporal.Instant.from(dateStr).toZonedDateTimeISO("Asia/Tokyo");
@@ -50,10 +46,10 @@ export const ArticleGrid: FC<Props> = ({ contentLanguageLabel, labels, lang, pos
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_COUNT);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
-  const resolveLink = useCallback((post: Post) => {
+  const resolveLink = useCallback((post: LocalizedPost) => {
     const linkUrl = post.linkUrl ?? "";
     const targetUrl = post.targetUrl ?? "";
-    const href = post.hasDetail ? `/entry/${post.slug}` : linkUrl || targetUrl || "#";
+    const href = post.hasDetail ? entryHref(post) : linkUrl || targetUrl || "#";
     const isExternal = !post.hasDetail && Boolean(linkUrl || targetUrl);
     return { href, isExternal } as const;
   }, []);
@@ -74,7 +70,7 @@ export const ArticleGrid: FC<Props> = ({ contentLanguageLabel, labels, lang, pos
     return [...ordered, ...rest];
   }, [posts]);
 
-  const filteredPosts: Post[] = useMemo(() => {
+  const filteredPosts: LocalizedPost[] = useMemo(() => {
     const q = keyword.trim().toLowerCase();
 
     const narrowed =
@@ -98,7 +94,7 @@ export const ArticleGrid: FC<Props> = ({ contentLanguageLabel, labels, lang, pos
     });
   }, [keyword, posts, selectedTag, tagLabels]);
 
-  const visiblePosts: Post[] = filteredPosts.slice(0, visibleCount);
+  const visiblePosts: LocalizedPost[] = filteredPosts.slice(0, visibleCount);
   const hasMore = visibleCount < filteredPosts.length;
 
   useEffect(() => {
@@ -182,7 +178,7 @@ export const ArticleGrid: FC<Props> = ({ contentLanguageLabel, labels, lang, pos
         {/* Article List */}
         {filteredPosts.length > 0 ? (
           <ul className={styles.list} role="list">
-            {visiblePosts.map((post: Post) => {
+            {visiblePosts.map((post: LocalizedPost) => {
               const { href, isExternal } = resolveLink(post);
               const { day, full, month } = formatArticleDate(post.date, lang);
               const thumbnailUrl = getThumbnailUrl(post.thumbnail, href, SiteUrl);
@@ -218,7 +214,7 @@ export const ArticleGrid: FC<Props> = ({ contentLanguageLabel, labels, lang, pos
                         <span className={styles.category}>{tagLabel(tagLabels, category)}</span>
                       )}
                       <span className={styles.dateMobile}>{full}</span>
-                      {contentLanguageLabel !== undefined && (
+                      {contentLanguageLabel !== undefined && post.contentLang !== lang && (
                         <span className={styles.contentLanguage}>
                           <Languages aria-hidden size={12} />
                           {contentLanguageLabel}

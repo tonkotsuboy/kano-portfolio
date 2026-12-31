@@ -95,6 +95,15 @@ export const en = {
       read: "Read",
     },
   },
+  share: {
+    bluesky: "Share on Bluesky",
+    copied: "Link copied",
+    copy: "Copy link",
+    hatena: "Add to Hatena Bookmark",
+    reddit: "Share on Reddit",
+    share: "Share",
+    x: "Share on X",
+  },
   site: {
     description:
       "Portfolio of Takeshi Kano, Staff Product Engineer. Product development with CSS, TypeScript, and Claude Code, along with his writing and talks.",

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import styles from "../page.module.css";
+import styles from "../EntryPage.module.css";
 
 import type { FC } from "react";
 

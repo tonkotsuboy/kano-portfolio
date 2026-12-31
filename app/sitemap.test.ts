@@ -4,6 +4,18 @@ vi.mock("@/.velite", () => ({
   posts: [
     {
       categories: [],
+      date: "2024-04-01T00:00:00.000Z",
+      hasDetail: true,
+      medium: "",
+      permalink: "/entry/translated",
+      published: true,
+      slug: "translated",
+      tags: [],
+      thumbnail: "",
+      title: "Translated",
+    },
+    {
+      categories: [],
       date: "2024-01-01T00:00:00.000Z",
       hasDetail: true,
       medium: "",
@@ -39,6 +51,7 @@ vi.mock("@/.velite", () => ({
       title: "Unpublished",
     },
   ],
+  postsEn: [{ description: "Translated", slug: "translated" }],
 }));
 
 const { default: sitemap } = await import("./sitemap");
@@ -74,6 +87,29 @@ describe("sitemap", () => {
     expect(urls).toContain("https://kano.codes/entry/published-with-detail");
     expect(urls).not.toContain("https://kano.codes/entry/published-no-detail");
     expect(urls).not.toContain("https://kano.codes/entry/unpublished");
+  });
+
+  test("英語版がある記事は両方の言語で並び、日英の代替 URL を持つ", () => {
+    const entries = sitemap().filter((entry) => entry.url.endsWith("/entry/translated"));
+
+    expect(entries.map((entry) => entry.url)).toEqual([
+      "https://kano.codes/entry/translated",
+      "https://kano.codes/en/entry/translated",
+    ]);
+    entries.forEach((entry) => {
+      expect(entry.alternates?.languages).toEqual({
+        en: "https://kano.codes/en/entry/translated",
+        ja: "https://kano.codes/entry/translated",
+        "x-default": "https://kano.codes/entry/translated",
+      });
+    });
+  });
+
+  test("英語版がない記事は日本語だけで、代替 URL を持たない", () => {
+    const entries = sitemap().filter((entry) => entry.url.endsWith("/entry/published-with-detail"));
+
+    expect(entries.map((entry) => entry.url)).toEqual(["https://kano.codes/entry/published-with-detail"]);
+    expect(entries[0]?.alternates).toBeUndefined();
   });
 
   test("記事のURLが正しい形式で生成される", () => {

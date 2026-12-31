@@ -5,7 +5,7 @@ import { getDictionary } from "../../../i18n/dictionaries";
 
 import { ArticleGrid } from "./ArticleGrid";
 
-import type { Post } from "@/.velite";
+import type { LocalizedPost } from "../../../i18n/content";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const BASE_DATE = Temporal.ZonedDateTime.from({
@@ -15,10 +15,11 @@ const BASE_DATE = Temporal.ZonedDateTime.from({
   year: 2025,
 });
 
-const generatePosts = (count: number): Post[] =>
+const generatePosts = (count: number): LocalizedPost[] =>
   Array.from({ length: count }, (_, i) => ({
     body: "",
     categories: [],
+    contentLang: "ja",
     date: BASE_DATE.subtract({ days: i }).toInstant().toString(),
     hasDetail: true,
     medium: ["Zenn", "Qiita", ""][i % 3] ?? "",
